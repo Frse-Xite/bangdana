@@ -675,21 +675,21 @@
       title: 'Sacred Javanese Vows',
       img: 'assets/photo/photo-wedding.jpg',
       desc: 'Dokumentasi wedding editorial khas Indonesia dengan balutan kebaya & beskap modern, pencahayaan golden-hour hangat, serta komposisi fine-art yang timeless khas Luminous Foto.',
-      tags: ['Indonesian Wedding', '50mm f/1.4', 'Golden Hour', 'Luminous Foto', 'Dummy Showcase'],
+      tags: ['Indonesian Wedding', '50mm f/1.4', 'Golden Hour', 'Luminous Foto'],
     },
     'prewedding-id': {
       kicker: 'PHOTOGRAPHY // PREWEDDING INDONESIA',
       title: 'Highland Golden Mist',
       img: 'assets/photo/photo-prewedding.jpg',
       desc: 'Sesi prewedding outdoor bernuansa dataran tinggi vulkanik Indonesia dengan kabut pagi, sunbeam dramatis, dan tone warna film yang hangat serta romantis.',
-      tags: ['Prewedding Outdoor', '35mm f/1.8', 'Film Color Grade', 'Luminous Foto', 'Dummy Showcase'],
+      tags: ['Prewedding Outdoor', '35mm f/1.8', 'Film Color Grade', 'Luminous Foto'],
     },
     'event-id': {
       kicker: 'PHOTOGRAPHY // EVENT & GALA DOCUMENTARY',
       title: 'Nocturne Gala Documentary',
       img: 'assets/photo/photo-event.jpg',
       desc: 'Liputan dokumentasi event & gala malam hari dengan penangkapan momen candid, atmosfer spotlight panggung, dan bokeh pencahayaan elegan.',
-      tags: ['Event Documentary', '85mm f/1.8', 'Low-Light Precision', 'Luminous Organizer', 'Dummy Showcase'],
+      tags: ['Event Documentary', '85mm f/1.8', 'Low-Light Precision', 'Luminous Organizer'],
     },
   };
 
@@ -700,8 +700,8 @@
       img: 'assets/video/reel-wedding.jpg',
       duration: '01:48',
       specs: '4K 60FPS · Anamorphic Look · Kodak 2383 LUT',
-      desc: 'Dummy showreel sinematografi wedding dengan framing anamorphic, backlight golden-hour, color grading filmik, dan alur editing emosional.',
-      tags: ['Wedding Cinema', '4K 60FPS', 'Color Grading', 'Sound Design', 'Dummy Reel'],
+      desc: 'Showreel sinematografi wedding dengan framing anamorphic, backlight golden-hour, color grading filmik, dan alur editing emosional.',
+      tags: ['Wedding Cinema', '4K 60FPS', 'Color Grading', 'Sound Design'],
     },
     'reel-commercial': {
       kicker: 'VIDEOGRAPHY REEL // 02 — COMMERCIAL & EVENT',
@@ -709,53 +709,53 @@
       img: 'assets/video/reel-commercial.jpg',
       duration: '01:12',
       specs: '4K 120FPS · Rhythmic Cuts · Teal & Amber Grade',
-      desc: 'Dummy showreel aftermovie event & commercial visual dengan tempo editing ritmis, pencahayaan volumetrik, dan transisi dinamis untuk Reels / TikTok / YouTube.',
-      tags: ['Event Aftermovie', '4K 120FPS', 'Rhythmic Editing', 'Motion Direction', 'Dummy Reel'],
+      desc: 'Showreel aftermovie event & commercial visual dengan tempo editing ritmis, pencahayaan volumetrik, dan transisi dinamis untuk Reels / TikTok / YouTube.',
+      tags: ['Event Aftermovie', '4K 120FPS', 'Rhythmic Editing', 'Motion Direction'],
     },
   };
 
   const FASHION_DATA = {
     'neo-jakarta': {
-      kicker: 'FASHION ARCHIVE // DUMMY 01 — STREETWEAR',
+      kicker: 'FASHION ARCHIVE // 01 — STREETWEAR',
       title: 'NEO-JAKARTA 01',
       img: 'assets/fashion/fashion-01.jpg',
-      desc: 'Placeholder editorial streetwear graphic design poster blending Swiss brutalist typography, halftone monochrome silhouette, and acid-volt technical overlays. Ready to be replaced with your real client/brand drops.',
-      tags: ['Streetwear Graphic', 'Swiss Grid', 'Poster Design', 'Dummy Showcase'],
+      desc: 'Editorial streetwear graphic design poster blending Swiss brutalist typography, halftone monochrome silhouette, and acid-volt technical overlays.',
+      tags: ['Streetwear Graphic', 'Swiss Grid', 'Poster Design', 'Art Direction'],
     },
     'kinetic-archive': {
-      kicker: 'FASHION ARCHIVE // DUMMY 02 — LOOKBOOK',
+      kicker: 'FASHION ARCHIVE // 02 — LOOKBOOK',
       title: 'KINETIC ARCHIVE',
       img: 'assets/fashion/fashion-02.jpg',
-      desc: 'Placeholder luxury streetwear lookbook editorial combining dramatic studio rim lighting, chrome display lettering, and infrared framing accents.',
-      tags: ['Editorial Lookbook', 'Art Direction', 'Typography', 'Dummy Showcase'],
+      desc: 'Luxury streetwear lookbook editorial combining dramatic studio rim lighting, chrome display lettering, and infrared framing accents.',
+      tags: ['Editorial Lookbook', 'Art Direction', 'Typography', 'Visual System'],
     },
     'void-atelier': {
-      kicker: 'FASHION ARCHIVE // DUMMY 03 — APPAREL',
+      kicker: 'FASHION ARCHIVE // 03 — APPAREL',
       title: 'VOID ATELIER',
       img: 'assets/fashion/fashion-03.jpg',
-      desc: 'Placeholder capsule collection print visual exploring sculptural silver-black drapery and neo-brutalist apparel branding composition.',
-      tags: ['Apparel Capsule', 'Print Design', 'Brand Identity', 'Dummy Showcase'],
+      desc: 'Capsule collection print visual exploring sculptural silver-black drapery and neo-brutalist apparel branding composition.',
+      tags: ['Apparel Capsule', 'Print Design', 'Brand Identity', 'Editorial'],
     },
     'luminous-form': {
-      kicker: 'FASHION ARCHIVE // DUMMY 04 — CAMPAIGN',
+      kicker: 'FASHION ARCHIVE // 04 — CAMPAIGN',
       title: 'LUMINOUS FORM',
       img: 'assets/fashion/fashion-04.jpg',
-      desc: 'Placeholder fashion campaign key visual merging volumetric photography lighting with minimalist modernist layout graphics.',
-      tags: ['Campaign Visual', 'Photo + Graphic', 'Art Direction', 'Dummy Showcase'],
+      desc: 'Fashion campaign key visual merging volumetric photography lighting with minimalist modernist layout graphics.',
+      tags: ['Campaign Visual', 'Photo + Graphic', 'Art Direction', 'Key Visual'],
     },
     'frsx-drop-05': {
-      kicker: 'FASHION ARCHIVE // DUMMY 05 — STREETWEAR',
+      kicker: 'FASHION ARCHIVE // 05 — STREETWEAR',
       title: 'MONOLITH DROP 05',
       img: null,
-      desc: 'Generative Swiss typographic streetwear backprint & hangtag graphic concept crafted for heavyweight 320GSM apparel collections under Nakuma Creative.',
-      tags: ['Typographic Apparel', 'Backprint System', 'Hangtag', 'Dummy Showcase'],
+      desc: 'Swiss typographic streetwear backprint & hangtag graphic concept crafted for heavyweight 320GSM apparel collections under Nakuma Creative.',
+      tags: ['Typographic Apparel', 'Backprint System', 'Hangtag', 'Streetwear'],
     },
     'nakuma-edition': {
-      kicker: 'FASHION ARCHIVE // DUMMY 06 — APPAREL',
+      kicker: 'FASHION ARCHIVE // 06 — APPAREL',
       title: 'NOCTURNE UNIFORM',
       img: null,
       desc: 'Capsule packaging and lookbook cover graphic concept pairing bold outline typography with infrared atmospheric accents.',
-      tags: ['Capsule Packaging', 'Visual Direction', 'FrseXite Atelier', 'Dummy Showcase'],
+      tags: ['Capsule Packaging', 'Visual Direction', 'FrseXite Atelier', 'Lookbook'],
     },
   };
 
@@ -965,7 +965,7 @@
             <img src="${item.img}" alt="${item.title}" />
             <div class="video-hud-top">
               <span class="rec-pill"><i></i> ${item.specs}</span>
-              <span class="tc-pill">DUMMY REEL</span>
+              <span class="tc-pill">SHOWREEL</span>
             </div>
           </div>
           <div class="cinema-controls">
