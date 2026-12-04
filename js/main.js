@@ -15,48 +15,91 @@
   const sfx = {
     enabled: false,
     ctx: null,
-    init() {
+    lastHoverAt: 0,
+    async init() {
       if (!this.ctx) {
         const AudioCtx = window.AudioContext || window.webkitAudioContext;
         if (AudioCtx) this.ctx = new AudioCtx();
       }
       if (this.ctx && this.ctx.state === 'suspended') {
-        this.ctx.resume();
+        try {
+          await this.ctx.resume();
+        } catch {
+          // Ignore resume errors
+        }
       }
     },
     play(type = 'hover') {
-      if (!this.enabled || !this.ctx) return;
+      if (!this.enabled) return;
+      if (!this.ctx) {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        this.ctx = new AudioCtx();
+      }
+      if (this.ctx.state === 'suspended') {
+        this.ctx.resume().catch(() => {});
+      }
+
       try {
         const now = this.ctx.currentTime;
-        const osc = this.ctx.createOscillator();
-        const gain = this.ctx.createGain();
-        osc.connect(gain);
-        gain.connect(this.ctx.destination);
 
         if (type === 'hover') {
+          if (now - this.lastHoverAt < 0.045) return;
+          this.lastHoverAt = now;
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
           osc.type = 'sine';
-          osc.frequency.setValueAtTime(640, now);
-          osc.frequency.exponentialRampToValueAtTime(920, now + 0.032);
-          gain.gain.setValueAtTime(0.025, now);
-          gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.035);
-          osc.start(now);
-          osc.stop(now + 0.04);
-        } else if (type === 'click') {
-          osc.type = 'triangle';
-          osc.frequency.setValueAtTime(240, now);
-          osc.frequency.exponentialRampToValueAtTime(88, now + 0.06);
-          gain.gain.setValueAtTime(0.055, now);
+          osc.frequency.setValueAtTime(760, now);
+          osc.frequency.exponentialRampToValueAtTime(1180, now + 0.045);
+          gain.gain.setValueAtTime(0.001, now);
+          gain.gain.linearRampToValueAtTime(0.11, now + 0.008);
           gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.065);
+          osc.connect(gain);
+          gain.connect(this.ctx.destination);
           osc.start(now);
           osc.stop(now + 0.07);
-        } else if (type === 'modal') {
-          osc.type = 'sine';
-          osc.frequency.setValueAtTime(420, now);
-          osc.frequency.exponentialRampToValueAtTime(660, now + 0.12);
-          gain.gain.setValueAtTime(0.04, now);
-          gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.14);
+        } else if (type === 'click') {
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(300, now);
+          osc.frequency.exponentialRampToValueAtTime(85, now + 0.085);
+          gain.gain.setValueAtTime(0.001, now);
+          gain.gain.linearRampToValueAtTime(0.2, now + 0.006);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.095);
+          osc.connect(gain);
+          gain.connect(this.ctx.destination);
           osc.start(now);
-          osc.stop(now + 0.15);
+          osc.stop(now + 0.1);
+        } else if (type === 'modal' || type === 'boot') {
+          const notes = type === 'boot' ? [523.25, 783.99] : [440, 659.25];
+          notes.forEach((freq, idx) => {
+            const osc = this.ctx.createOscillator();
+            const gain = this.ctx.createGain();
+            const start = now + idx * 0.065;
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(freq, start);
+            gain.gain.setValueAtTime(0.001, start);
+            gain.gain.linearRampToValueAtTime(0.15, start + 0.015);
+            gain.gain.exponentialRampToValueAtTime(0.0001, start + 0.22);
+            osc.connect(gain);
+            gain.connect(this.ctx.destination);
+            osc.start(start);
+            osc.stop(start + 0.24);
+          });
+        } else if (type === 'ripple') {
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(220, now);
+          osc.frequency.exponentialRampToValueAtTime(520, now + 0.14);
+          gain.gain.setValueAtTime(0.001, now);
+          gain.gain.linearRampToValueAtTime(0.16, now + 0.015);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.22);
+          osc.connect(gain);
+          gain.connect(this.ctx.destination);
+          osc.start(now);
+          osc.stop(now + 0.24);
         }
       } catch {
         // Ignore audio errors
@@ -66,11 +109,11 @@
 
   const sfxToggle = document.getElementById('sfx-toggle');
   if (sfxToggle) {
-    sfxToggle.addEventListener('click', () => {
+    sfxToggle.addEventListener('click', async () => {
       sfx.enabled = !sfx.enabled;
       if (sfx.enabled) {
-        sfx.init();
-        sfx.play('modal');
+        await sfx.init();
+        sfx.play('boot');
       }
       sfxToggle.setAttribute('aria-pressed', String(sfx.enabled));
       const label = sfxToggle.querySelector('.sfx-text');
@@ -78,6 +121,20 @@
       showToast(sfx.enabled ? 'Interactive Audio Enabled' : 'Interactive Audio Muted');
     });
   }
+
+  // Global interactive SFX triggers (works on desktop & mobile)
+  document.addEventListener('pointerover', (e) => {
+    if (!sfx.enabled) return;
+    if (e.target.closest('a, button, [data-cursor], .craft-item, .scope-chip')) {
+      sfx.play('hover');
+    }
+  });
+
+  document.addEventListener('pointerdown', (e) => {
+    if (!sfx.enabled) return;
+    if (e.target.closest('#sfx-toggle')) return;
+    sfx.play('click');
+  });
 
   /* ------------------------------------------------------------------------
      2. KINETIC PRELOADER
@@ -181,7 +238,6 @@
 
     window.addEventListener('pointerdown', () => {
       cursorRing.classList.add('is-pressed');
-      sfx.play('click');
     });
     window.addEventListener('pointerup', () => {
       cursorRing.classList.remove('is-pressed');
@@ -202,7 +258,6 @@
         const label = target.getAttribute('data-cursor') || '';
         if (cursorLabel) cursorLabel.textContent = label;
         cursorRing.classList.add('is-labeled');
-        sfx.play('hover');
       }
     });
 
@@ -295,6 +350,7 @@
 
       heroSection.addEventListener('click', (e) => {
         if (e.target.closest('a, button')) return;
+        sfx.play('ripple');
         const rect = heroSection.getBoundingClientRect();
         const cx = e.clientX - rect.left;
         const cy = e.clientY - rect.top;
