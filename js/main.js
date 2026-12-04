@@ -670,47 +670,72 @@
   };
 
   const PHOTO_DATA = {
-    'wedding-id': {
-      kicker: 'PHOTOGRAPHY // WEDDING KHAS INDONESIA',
-      title: 'Sacred Javanese Vows',
-      img: 'assets/photo/photo-wedding.jpg',
-      desc: 'Dokumentasi wedding editorial khas Indonesia dengan balutan kebaya & beskap modern, pencahayaan golden-hour hangat, serta komposisi fine-art yang timeless khas Luminous Foto.',
-      tags: ['Indonesian Wedding', '50mm f/1.4', 'Golden Hour', 'Luminous Foto'],
+    'photo-01': {
+      kicker: 'PHOTOGRAPHY // 01 — RESEPSI',
+      title: 'Grand Staircase Editorial',
+      img: 'assets/photo/photo-01.webp',
+      desc: 'Potret resepsi sudut tinggi (high-angle) di tangga marmer dengan balutan kebaya maroon & setelan jas abu-abu, memadukan garis arsitektur modern dan pencahayaan natural khas Luminous Foto.',
+      tags: ['Resepsi', 'High-Angle Editorial', 'Natural Light', 'Luminous Foto'],
     },
-    'prewedding-id': {
-      kicker: 'PHOTOGRAPHY // PREWEDDING INDONESIA',
-      title: 'Highland Golden Mist',
-      img: 'assets/photo/photo-prewedding.jpg',
-      desc: 'Sesi prewedding outdoor bernuansa dataran tinggi vulkanik Indonesia dengan kabut pagi, sunbeam dramatis, dan tone warna film yang hangat serta romantis.',
-      tags: ['Prewedding Outdoor', '35mm f/1.8', 'Film Color Grade', 'Luminous Foto'],
+    'photo-02': {
+      kicker: 'PHOTOGRAPHY // 02 — RESEPSI',
+      title: 'Architectural Elegance',
+      img: 'assets/photo/photo-02.webp',
+      desc: 'Komposisi editorial simetris di tangga kayu dan marmer dengan pencahayaan jendela dramatis yang menonjolkan detail gaun maroon dan siluet elegan pasangan.',
+      tags: ['Resepsi', 'Editorial Portrait', 'Architectural Frame', 'Luminous Foto'],
     },
-    'event-id': {
-      kicker: 'PHOTOGRAPHY // EVENT & GALA DOCUMENTARY',
-      title: 'Nocturne Gala Documentary',
-      img: 'assets/photo/photo-event.jpg',
-      desc: 'Liputan dokumentasi event & gala malam hari dengan penangkapan momen candid, atmosfer spotlight panggung, dan bokeh pencahayaan elegan.',
-      tags: ['Event Documentary', '85mm f/1.8', 'Low-Light Precision', 'Luminous Organizer'],
+    'photo-03': {
+      kicker: 'PHOTOGRAPHY // 03 — AKAD NIKAH',
+      title: 'Sacred Akad & Joy',
+      img: 'assets/photo/photo-03.webp',
+      desc: 'Momen bahagia akad nikah khas Indonesia dengan kebaya putih, beskap, roncean melati, dan buku nikah dalam tone hangat yang autentik serta timeless.',
+      tags: ['Akad Nikah', 'Indonesian Wedding', 'Authentic Moment', 'Luminous Foto'],
+    },
+    'photo-04': {
+      kicker: 'PHOTOGRAPHY // 04 — CANDID',
+      title: 'Playful After-Party',
+      img: 'assets/photo/photo-04.webp',
+      desc: 'Ekspresi candid spontan pasangan dengan framing Dutch-angle yang energik dan playful di koridor venue setelah acara resepsi.',
+      tags: ['Candid Editorial', 'Dutch Angle', 'Storytelling', 'Luminous Foto'],
     },
   };
 
   const VIDEO_DATA = {
-    'reel-wedding': {
-      kicker: 'VIDEOGRAPHY REEL // 01 — WEDDING CINEMA',
-      title: 'Golden Veil — Wedding Film Teaser',
-      img: 'assets/video/reel-wedding.jpg',
-      duration: '01:48',
-      specs: '4K 60FPS · Anamorphic Look · Kodak 2383 LUT',
-      desc: 'Showreel sinematografi wedding dengan framing anamorphic, backlight golden-hour, color grading filmik, dan alur editing emosional.',
-      tags: ['Wedding Cinema', '4K 60FPS', 'Color Grading', 'Sound Design'],
+    'coming-soon-1': {
+      kicker: 'VIDEOGRAPHY // REEL 01 — WEDDING CINEMA',
+      title: 'Coming Soon 1',
+      label: 'COMING SOON 01',
+      subtitle: 'WEDDING CINEMA HIGHLIGHT',
+      accent: '#D8FF2E',
+      accentRgb: '216, 255, 46',
+      duration: '01:45',
+      specs: '4K 60FPS · ANAMORPHIC · STANDBY',
+      desc: 'Reel sinematografi wedding sedang dalam tahap finalisasi color grading & sound design. Tekan Play/Pause untuk melihat animasi teaser preview.',
+      tags: ['Wedding Cinema', '4K 60FPS', 'Color Grading', 'Coming Soon'],
     },
-    'reel-commercial': {
-      kicker: 'VIDEOGRAPHY REEL // 02 — COMMERCIAL & EVENT',
-      title: 'Kinetic Stage — Event Aftermovie',
-      img: 'assets/video/reel-commercial.jpg',
-      duration: '01:12',
-      specs: '4K 120FPS · Rhythmic Cuts · Teal & Amber Grade',
-      desc: 'Showreel aftermovie event & commercial visual dengan tempo editing ritmis, pencahayaan volumetrik, dan transisi dinamis untuk Reels / TikTok / YouTube.',
-      tags: ['Event Aftermovie', '4K 120FPS', 'Rhythmic Editing', 'Motion Direction'],
+    'coming-soon-2': {
+      kicker: 'VIDEOGRAPHY // REEL 02 — PREWEDDING FILM',
+      title: 'Coming Soon 2',
+      label: 'COMING SOON 02',
+      subtitle: 'PREWEDDING VISUAL FILM',
+      accent: '#FF4D2D',
+      accentRgb: '255, 77, 45',
+      duration: '01:30',
+      specs: '4K 60FPS · FILM TONE · STANDBY',
+      desc: 'Reel film prewedding bernuansa sinematik khas Indonesia sedang disiapkan. Tekan Play/Pause untuk melihat animasi teaser preview.',
+      tags: ['Prewedding Film', '4K 60FPS', 'Film LUT', 'Coming Soon'],
+    },
+    'coming-soon-3': {
+      kicker: 'VIDEOGRAPHY // REEL 03 — EVENT & COMMERCIAL',
+      title: 'Coming Soon 3',
+      label: 'COMING SOON 03',
+      subtitle: 'EVENT & COMMERCIAL AFTERMOVIE',
+      accent: '#38BDF8',
+      accentRgb: '56, 189, 248',
+      duration: '01:15',
+      specs: '4K 120FPS · RHYTHMIC CUTS · STANDBY',
+      desc: 'Showreel aftermovie event & commercial dengan ritme editing cepat sedang disiapkan. Tekan Play/Pause untuk melihat animasi teaser preview.',
+      tags: ['Event Aftermovie', '4K 120FPS', 'Rhythmic Editing', 'Coming Soon'],
     },
   };
 
@@ -832,6 +857,7 @@
   const modalBody = document.getElementById('modal-body');
   const modalClose = document.getElementById('modal-close');
   let cinemaTimer = null;
+  let cinemaRaf = null;
 
   function showModalSafe() {
     if (!modal) return;
@@ -846,6 +872,10 @@
       document.body.classList.remove('is-modal-open');
       window.clearInterval(cinemaTimer);
       cinemaTimer = null;
+      if (cinemaRaf) {
+        window.cancelAnimationFrame(cinemaRaf);
+        cinemaRaf = null;
+      }
     });
   }
 
@@ -962,10 +992,10 @@
       modalBody.innerHTML = `
         <div class="cinema-player is-playing" id="cinema-player">
           <div class="cinema-stage">
-            <img src="${item.img}" alt="${item.title}" />
+            <canvas id="cinema-canvas" width="960" height="540"></canvas>
             <div class="video-hud-top">
               <span class="rec-pill"><i></i> ${item.specs}</span>
-              <span class="tc-pill">SHOWREEL</span>
+              <span class="tc-pill">PLAYING TEASER</span>
             </div>
           </div>
           <div class="cinema-controls">
@@ -980,32 +1010,115 @@
           ${item.tags.map((t) => `<span>${t}</span>`).join('')}
         </div>
         <div class="modal-actions">
-          <a href="https://wa.me/6287868968088?text=${encodeURIComponent(`Halo Nakubima (FrseXite), saya tertarik dengan jasa videografi seperti reel ${item.title}.`)}" target="_blank" rel="noopener noreferrer" class="btn-primary">Book Videography ↗</a>
+          <a href="https://wa.me/6287868968088?text=${encodeURIComponent(`Halo Nakubima (FrseXite), saya tertarik dengan jasa videografi (${item.subtitle}).`)}" target="_blank" rel="noopener noreferrer" class="btn-primary">Book Videography ↗</a>
         </div>
       `;
 
       let playing = true;
       let pct = 0;
+      let animT = 0;
       const player = document.getElementById('cinema-player');
       const playBtn = document.getElementById('cinema-play-btn');
       const fill = document.getElementById('cinema-bar-fill');
       const tc = document.getElementById('cinema-tc');
+      const tcPill = modalBody.querySelector('.tc-pill');
+      const cCanvas = document.getElementById('cinema-canvas');
 
       window.clearInterval(cinemaTimer);
       cinemaTimer = window.setInterval(() => {
         if (!playing) return;
-        pct = (pct + 1.5) % 100;
+        pct = (pct + 1.2) % 100;
         if (fill) fill.style.width = `${pct}%`;
         const sec = Math.floor((pct / 100) * 90);
         const mm = String(Math.floor(sec / 60)).padStart(2, '0');
         const ss = String(sec % 60).padStart(2, '0');
         if (tc) tc.textContent = `${mm}:${ss} / ${item.duration}`;
-      }, 200);
+      }, 180);
+
+      if (cCanvas) {
+        const ctx = cCanvas.getContext('2d');
+        const W = cCanvas.width;
+        const H = cCanvas.height;
+
+        const renderTeaser = () => {
+          if (playing) animT += 0.025;
+
+          // Deep cinema backdrop
+          ctx.fillStyle = '#060609';
+          ctx.fillRect(0, 0, W, H);
+
+          // Moving ambient aurora beam
+          const gx = W * (0.5 + Math.sin(animT * 0.7) * 0.28);
+          const gy = H * (0.5 + Math.cos(animT * 0.5) * 0.22);
+          const grad = ctx.createRadialGradient(gx, gy, 10, gx, gy, 340);
+          grad.addColorStop(0, `rgba(${item.accentRgb}, 0.28)`);
+          grad.addColorStop(1, 'rgba(6, 6, 9, 0)');
+          ctx.fillStyle = grad;
+          ctx.fillRect(0, 0, W, H);
+
+          // Rotating cinematic aperture rings
+          ctx.save();
+          ctx.translate(W / 2, H / 2);
+          for (let i = 0; i < 3; i++) {
+            ctx.save();
+            ctx.rotate(animT * (i % 2 === 0 ? 0.4 : -0.3) + i);
+            ctx.beginPath();
+            ctx.arc(0, 0, 115 + i * 44, 0, Math.PI * 1.45);
+            ctx.strokeStyle = `rgba(${item.accentRgb}, ${0.32 - i * 0.08})`;
+            ctx.lineWidth = i === 0 ? 2 : 1;
+            ctx.stroke();
+            ctx.restore();
+          }
+          ctx.restore();
+
+          // Audio waveform bars at bottom
+          const bars = 42;
+          const bw = (W - 140) / bars;
+          for (let i = 0; i < bars; i++) {
+            const amp = (Math.sin(animT * 3.2 + i * 0.45) * 0.5 + 0.5) * 44 + 8;
+            ctx.fillStyle = `rgba(${item.accentRgb}, 0.35)`;
+            ctx.fillRect(70 + i * bw, H - 56 - amp, bw - 5, amp);
+          }
+
+          // Horizontal scanline
+          const scanY = ((animT * 75) % (H + 40)) - 20;
+          ctx.fillStyle = `rgba(${item.accentRgb}, 0.24)`;
+          ctx.fillRect(0, scanY, W, 2);
+
+          // Kinetic center typography
+          ctx.textAlign = 'center';
+          ctx.fillStyle = '#F5F4F0';
+          ctx.font = '800 54px Syne, sans-serif';
+          ctx.fillText(item.label, W / 2, H / 2 + 8);
+
+          ctx.fillStyle = item.accent;
+          ctx.font = '600 16px "JetBrains Mono", monospace';
+          ctx.fillText(item.subtitle, W / 2, H / 2 + 44);
+
+          // Cinema viewfinder corner brackets
+          ctx.strokeStyle = 'rgba(255,255,255,0.28)';
+          ctx.lineWidth = 2;
+          const m = 28;
+          const s = 22;
+          ctx.beginPath();
+          ctx.moveTo(m, m + s); ctx.lineTo(m, m); ctx.lineTo(m + s, m);
+          ctx.moveTo(W - m - s, m); ctx.lineTo(W - m, m); ctx.lineTo(W - m, m + s);
+          ctx.moveTo(m, H - m - s); ctx.lineTo(m, H - m); ctx.lineTo(m + s, H - m);
+          ctx.moveTo(W - m - s, H - m); ctx.lineTo(W - m, H - m); ctx.lineTo(W - m, H - m - s);
+          ctx.stroke();
+
+          cinemaRaf = window.requestAnimationFrame(renderTeaser);
+        };
+
+        if (cinemaRaf) window.cancelAnimationFrame(cinemaRaf);
+        cinemaRaf = window.requestAnimationFrame(renderTeaser);
+      }
 
       if (playBtn && player) {
         playBtn.addEventListener('click', () => {
           playing = !playing;
           playBtn.textContent = playing ? 'PAUSE' : 'PLAY';
+          if (tcPill) tcPill.textContent = playing ? 'PLAYING TEASER' : 'PAUSED';
           player.classList.toggle('is-playing', playing);
         });
       }

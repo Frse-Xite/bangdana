@@ -2280,8 +2280,8 @@ body.has-custom-cursor .cursor-ring {
 
 .photo-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 1.35rem;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.2rem;
 }
 
 .photo-card {
@@ -2302,7 +2302,7 @@ body.has-custom-cursor .cursor-ring {
 
 .photo-media {
   position: relative;
-  aspect-ratio: 4 / 3;
+  aspect-ratio: 3 / 4;
   overflow: hidden;
   background: #0b0b0f;
 }
@@ -2311,6 +2311,7 @@ body.has-custom-cursor .cursor-ring {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: center 20%;
   transition: transform 0.7s var(--ease-expo);
 }
 
@@ -2360,11 +2361,154 @@ body.has-custom-cursor .cursor-ring {
   white-space: nowrap;
 }
 
-/* Videography 16:9 Cinema Cards */
+/* Videography 16:9 Animated Coming Soon Cinema Cards */
 .video-grid {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 1.5rem;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.35rem;
+}
+
+.coming-soon-stage {
+  background: #07070b;
+  display: grid;
+  place-items: center;
+}
+
+.cs-grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+.cs-orb {
+  position: absolute;
+  width: 220px;
+  height: 220px;
+  border-radius: 50%;
+  filter: blur(42px);
+  opacity: 0.42;
+  animation: csFloat 6s ease-in-out infinite alternate;
+}
+
+.cs-theme-volt .cs-orb {
+  background: radial-gradient(circle, rgba(216, 255, 46, 0.75), transparent 70%);
+}
+
+.cs-theme-coral .cs-orb {
+  background: radial-gradient(circle, rgba(255, 77, 45, 0.75), transparent 70%);
+  animation-delay: -2s;
+}
+
+.cs-theme-cyan .cs-orb {
+  background: radial-gradient(circle, rgba(56, 189, 248, 0.75), transparent 70%);
+  animation-delay: -4s;
+}
+
+@keyframes csFloat {
+  0% { transform: translate(-24%, -14%) scale(0.95); }
+  100% { transform: translate(24%, 14%) scale(1.15); }
+}
+
+.cs-scanline {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--volt), transparent);
+  opacity: 0.7;
+  animation: csScan 3.2s linear infinite;
+}
+
+.cs-theme-coral .cs-scanline {
+  background: linear-gradient(90deg, transparent, var(--coral), transparent);
+  animation-duration: 3.8s;
+}
+
+.cs-theme-cyan .cs-scanline {
+  background: linear-gradient(90deg, transparent, #38bdf8, transparent);
+  animation-duration: 2.9s;
+}
+
+@keyframes csScan {
+  0% { top: -4%; opacity: 0; }
+  15% { opacity: 0.75; }
+  85% { opacity: 0.75; }
+  100% { top: 104%; opacity: 0; }
+}
+
+.cs-center {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.45rem;
+  pointer-events: none;
+}
+
+.cs-ghost-num {
+  position: absolute;
+  font-family: var(--font-display);
+  font-size: 5.5rem;
+  font-weight: 800;
+  line-height: 1;
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(255, 255, 255, 0.1);
+  z-index: 0;
+}
+
+.cs-animated-title {
+  position: relative;
+  z-index: 1;
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 800;
+  letter-spacing: 0.24em;
+  background: linear-gradient(90deg, #ffffff 0%, var(--volt) 50%, #ffffff 100%);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: csShimmer 3s linear infinite;
+}
+
+.cs-theme-coral .cs-animated-title {
+  background-image: linear-gradient(90deg, #ffffff 0%, var(--coral) 50%, #ffffff 100%);
+}
+
+.cs-theme-cyan .cs-animated-title {
+  background-image: linear-gradient(90deg, #ffffff 0%, #38bdf8 50%, #ffffff 100%);
+}
+
+@keyframes csShimmer {
+  to { background-position: 200% center; }
+}
+
+.cs-sub-bar {
+  width: 92px;
+  height: 2px;
+  background: rgba(255, 255, 255, 0.14);
+  overflow: hidden;
+  border-radius: 99px;
+}
+
+.cs-sub-bar i {
+  display: block;
+  width: 45%;
+  height: 100%;
+  background: var(--volt);
+  animation: csBarSlide 1.8s var(--ease-expo) infinite alternate;
+}
+
+.cs-theme-coral .cs-sub-bar i { background: var(--coral); }
+.cs-theme-cyan .cs-sub-bar i { background: #38bdf8; }
+
+@keyframes csBarSlide {
+  from { transform: translateX(-20%); }
+  to { transform: translateX(145%); }
 }
 
 .video-card {
@@ -2669,12 +2813,19 @@ body.has-custom-cursor .cursor-ring {
   color: var(--ink-muted);
 }
 
+.cinema-stage canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
 .modal-photo-img {
   width: 100%;
+  max-height: 68vh;
   border-radius: var(--radius-md);
   border: 1px solid var(--border);
-  aspect-ratio: 4 / 3;
-  object-fit: cover;
+  object-fit: contain;
+  background: #050507;
   margin-bottom: 1.25rem;
 }
 
@@ -2721,9 +2872,12 @@ body.has-custom-cursor .cursor-ring {
   .craft-grid,
   .contact-box,
   .modal-grid,
-  .photo-grid,
   .video-grid {
     grid-template-columns: 1fr;
+  }
+
+  .photo-grid {
+    grid-template-columns: repeat(2, 1fr);
   }
 
   .logos-strip {
@@ -2772,7 +2926,8 @@ body.has-custom-cursor .cursor-ring {
   .form-row,
   .footer-top,
   .logos-strip,
-  .app-screens-grid {
+  .app-screens-grid,
+  .photo-grid {
     grid-template-columns: 1fr;
   }
 
