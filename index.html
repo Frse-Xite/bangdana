@@ -1,0 +1,822 @@
+<!DOCTYPE html>
+<html lang="id" class="no-js">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FRSEXITE® — Nakubima Arbiansyah | Creative Technologist &amp; Visual Director</title>
+  <meta name="description" content="Interactive portfolio of Nakubima Arbiansyah (FrseXite) — Creative Web Developer, IT Programmer, Fashion Graphic Designer, Photographer, Videographer &amp; Video Editor." />
+  <meta name="theme-color" content="#060608" />
+
+  <!-- Fonts: Syne (Avant-garde Display), Space Grotesk (Neo-Grotesque UI), JetBrains Mono (HUD Telemetry) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@300;400;500;600;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Inline SVG Favicon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23060608'/%3E%3Cpath d='M16 18h32v8H24v7h20v8H24v11h-8V18z' fill='%23D8FF2E'/%3E%3Ccircle cx='46' cy='46' r='6' fill='%23FF4D2D'/%3E%3C/svg%3E" />
+
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body class="is-loading">
+  <!-- Film Grain & Scroll Progress HUD -->
+  <div class="noise-overlay" aria-hidden="true"></div>
+  <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+
+  <!-- Custom Magnetic Dual-Layer Cursor -->
+  <div class="cursor-dot" id="cursor-dot" aria-hidden="true"></div>
+  <div class="cursor-ring" id="cursor-ring" aria-hidden="true">
+    <span class="cursor-label" id="cursor-label"></span>
+  </div>
+
+  <!-- Cinematic Kinetic Preloader -->
+  <div class="preloader" id="preloader" aria-hidden="true">
+    <div class="preloader-panel preloader-top"></div>
+    <div class="preloader-panel preloader-bottom"></div>
+    <div class="preloader-content">
+      <div class="preloader-meta">
+        <span>FRSEXITE® // INTERACTIVE ARCHIVE</span>
+        <span>NAKUBIMA ARBIANSYAH</span>
+      </div>
+      <div class="preloader-counter-wrap">
+        <span class="preloader-counter" id="preloader-counter">000</span>
+        <span class="preloader-unit">%</span>
+      </div>
+      <div class="preloader-bar-track">
+        <div class="preloader-bar-fill" id="preloader-bar"></div>
+      </div>
+      <div class="preloader-status" id="preloader-status">BOOTING KINETIC ENGINE...</div>
+    </div>
+  </div>
+
+  <!-- Floating HUD Navigation -->
+  <header class="site-header" id="site-header">
+    <div class="header-inner">
+      <a href="#hero" class="brand-logo magnetic" data-cursor="TOP" aria-label="FrseXite Home">
+        <span class="brand-dot"></span>
+        <span class="brand-text">FRSEXITE<sup>®</sup></span>
+      </a>
+
+      <nav class="main-nav" aria-label="Primary navigation">
+        <a href="#craft" class="nav-link magnetic" data-cursor="GO">Craft</a>
+        <a href="#works" class="nav-link magnetic" data-cursor="GO">Works</a>
+        <a href="#fashion" class="nav-link magnetic" data-cursor="GO">Fashion</a>
+        <a href="#ecosystem" class="nav-link magnetic" data-cursor="GO">Ecosystem</a>
+        <a href="#contact" class="nav-link magnetic" data-cursor="GO">Contact</a>
+      </nav>
+
+      <div class="header-controls">
+        <div class="hud-clock" title="Indonesia Western Time (WIB)">
+          <span class="pulse-dot"></span>
+          <span id="live-clock">WIB 00:00:00</span>
+        </div>
+
+        <button type="button" class="sfx-toggle magnetic" id="sfx-toggle" data-cursor="AUDIO" aria-pressed="false" title="Toggle interactive micro-sounds">
+          <span class="sfx-bars" aria-hidden="true">
+            <i></i><i></i><i></i>
+          </span>
+          <span class="sfx-text">SFX: OFF</span>
+        </button>
+
+        <a href="#contact" class="header-cta magnetic" data-cursor="CHAT">
+          <span>Start Project</span>
+          <span class="arrow">↗</span>
+        </a>
+
+        <button type="button" class="menu-toggle" id="menu-toggle" aria-label="Toggle Menu" aria-expanded="false" aria-controls="mobile-menu">
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Full-Screen Menu -->
+  <div class="mobile-menu" id="mobile-menu" aria-hidden="true">
+    <div class="mobile-menu-inner">
+      <p class="mobile-menu-label">NAVIGATION // FRSEXITE®</p>
+      <nav class="mobile-nav">
+        <a href="#hero" class="mobile-nav-link"><span>00</span> Home</a>
+        <a href="#craft" class="mobile-nav-link"><span>01</span> The Craft</a>
+        <a href="#works" class="mobile-nav-link"><span>02</span> Digital Works</a>
+        <a href="#fashion" class="mobile-nav-link"><span>03</span> Fashion Design</a>
+        <a href="#ecosystem" class="mobile-nav-link"><span>04</span> Brand Ecosystem</a>
+        <a href="#contact" class="mobile-nav-link"><span>05</span> Contact / WA</a>
+      </nav>
+      <div class="mobile-menu-footer">
+        <a href="https://wa.me/6287868968088" target="_blank" rel="noopener noreferrer" class="btn-primary">
+          WhatsApp: 0878-6896-8088 ↗
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <main id="main-content">
+    <!-- SECTION 1: INTERACTIVE HERO STAGE -->
+    <section class="hero" id="hero">
+      <canvas id="hero-canvas" class="hero-canvas" aria-hidden="true"></canvas>
+
+      <div class="hero-hud-top">
+        <div class="status-badge">
+          <span class="status-dot"></span>
+          <span>AVAILABLE FOR FREELANCE &amp; COLLABORATION</span>
+        </div>
+        <div class="pointer-telemetry" id="pointer-telemetry" aria-hidden="true">
+          <span>X: 0000</span>
+          <span>Y: 0000</span>
+          <span>FIELD: ACTIVE</span>
+        </div>
+      </div>
+
+      <div class="hero-stage" id="hero-stage">
+        <p class="hero-eyebrow reveal-line">
+          <span class="accent-tag">CREATIVE TECHNOLOGIST</span>
+          <span class="sep">/</span>
+          <span>VISUAL DIRECTOR</span>
+          <span class="sep">/</span>
+          <span>INDONESIA</span>
+        </p>
+
+        <h1 class="hero-title" aria-label="FRSEXITE — Nakubima Arbiansyah">
+          <span class="hero-word-row">
+            <span class="hero-word" data-scramble="FRSEXITE">FRSEXITE</span>
+            <span class="hero-reg">®</span>
+          </span>
+          <span class="hero-sub-row">
+            <span class="hero-name-pill">NAKUBIMA ARBIANSYAH</span>
+            <span class="hero-slash" aria-hidden="true">//</span>
+            <span class="hero-role-rotator" id="role-rotator">FULL-STACK WEB ENGINEER</span>
+          </span>
+        </h1>
+
+        <div class="hero-bottom-grid">
+          <p class="hero-bio">
+            Merging <strong>interactive web engineering</strong>, <strong>fashion graphic design</strong>,
+            <strong>photography</strong>, <strong>videography</strong>, and <strong>rhythmic post-production</strong>
+            into bold digital experiences under the FrseXite &amp; Nakuma ecosystem.
+          </p>
+
+          <div class="hero-actions">
+            <a href="#works" class="btn-primary magnetic" data-cursor="VIEW">
+              <span>Explore Works</span>
+              <span class="btn-icon">↓</span>
+            </a>
+            <a href="#contact" class="btn-ghost magnetic" data-cursor="WA">
+              <span>WhatsApp Brief</span>
+              <span class="btn-icon">↗</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-hud-bottom">
+        <span class="canvas-hint">
+          <span class="key-pill">MOVE</span> / <span class="key-pill">CLICK</span> TO DISTORT KINETIC FIELD
+        </span>
+        <a href="#craft" class="scroll-cue magnetic" data-cursor="SCROLL">
+          <span>SCROLL TO EXPLORE</span>
+          <span class="scroll-line"><i></i></span>
+        </a>
+      </div>
+    </section>
+
+    <!-- KINETIC DUAL-DIRECTION MARQUEE -->
+    <section class="marquee-section" aria-label="Disciplines and Ecosystem Ticker">
+      <div class="marquee-track" id="marquee-row-1">
+        <div class="marquee-group">
+          <span>CREATIVE WEB DEVELOPER</span><span class="dot">✦</span>
+          <span>IT PROGRAMMER</span><span class="dot">✦</span>
+          <span>FASHION GRAPHIC DESIGNER</span><span class="dot">✦</span>
+          <span>PHOTOGRAPHER</span><span class="dot">✦</span>
+          <span>VIDEOGRAPHER</span><span class="dot">✦</span>
+          <span>VIDEO EDITOR</span><span class="dot">✦</span>
+        </div>
+        <div class="marquee-group" aria-hidden="true">
+          <span>CREATIVE WEB DEVELOPER</span><span class="dot">✦</span>
+          <span>IT PROGRAMMER</span><span class="dot">✦</span>
+          <span>FASHION GRAPHIC DESIGNER</span><span class="dot">✦</span>
+          <span>PHOTOGRAPHER</span><span class="dot">✦</span>
+          <span>VIDEOGRAPHER</span><span class="dot">✦</span>
+          <span>VIDEO EDITOR</span><span class="dot">✦</span>
+        </div>
+      </div>
+
+      <div class="marquee-track marquee-reverse" id="marquee-row-2">
+        <div class="marquee-group">
+          <span>FRSEXITE</span><span class="dot">•</span>
+          <span>NAKUMA DIGITAL STUDIO</span><span class="dot">•</span>
+          <span>XITEHUB DEV</span><span class="dot">•</span>
+          <span>NAKUMA CREATIVE</span><span class="dot">•</span>
+          <span>LUMINOUS FOTO</span><span class="dot">•</span>
+          <span>LUMINOUS ORGANIZER</span><span class="dot">•</span>
+          <span>XITELABS</span><span class="dot">•</span>
+          <span>SASAVE</span><span class="dot">•</span>
+        </div>
+        <div class="marquee-group" aria-hidden="true">
+          <span>FRSEXITE</span><span class="dot">•</span>
+          <span>NAKUMA DIGITAL STUDIO</span><span class="dot">•</span>
+          <span>XITEHUB DEV</span><span class="dot">•</span>
+          <span>NAKUMA CREATIVE</span><span class="dot">•</span>
+          <span>LUMINOUS FOTO</span><span class="dot">•</span>
+          <span>LUMINOUS ORGANIZER</span><span class="dot">•</span>
+          <span>XITELABS</span><span class="dot">•</span>
+          <span>SASAVE</span><span class="dot">•</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: THE CRAFT (INTERACTIVE DISCIPLINE SWITCHER) -->
+    <section class="section craft-section" id="craft">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="section-kicker">
+            <span class="index-num">01</span>
+            <span>MULTIDISCIPLINARY CAPABILITIES</span>
+          </div>
+          <h2 class="section-title">
+            ENGINEERING CODE.<br />
+            <span class="text-outline">DIRECTING VISUALS.</span>
+          </h2>
+        </div>
+
+        <div class="craft-grid">
+          <div class="craft-list" role="tablist" aria-label="Creative Disciplines">
+            <button type="button" class="craft-item is-active" role="tab" aria-selected="true" data-craft="web" data-cursor="SELECT">
+              <span class="craft-index">01</span>
+              <div class="craft-item-body">
+                <h3>Creative Web Dev &amp; IT Engineering</h3>
+                <p>Interactive websites, full-stack systems, custom web apps, and high-craft digital products.</p>
+              </div>
+              <span class="craft-arrow">→</span>
+            </button>
+
+            <button type="button" class="craft-item" role="tab" aria-selected="false" data-craft="fashion" data-cursor="SELECT">
+              <span class="craft-index">02</span>
+              <div class="craft-item-body">
+                <h3>Fashion Graphic Design &amp; Art Direction</h3>
+                <p>Streetwear graphics, apparel capsules, editorial lookbooks, brand identities &amp; print systems.</p>
+              </div>
+              <span class="craft-arrow">→</span>
+            </button>
+
+            <button type="button" class="craft-item" role="tab" aria-selected="false" data-craft="photo" data-cursor="SELECT">
+              <span class="craft-index">03</span>
+              <div class="craft-item-body">
+                <h3>Photography &amp; Cinematography</h3>
+                <p>Studio lookbooks, commercial campaigns, event coverage &amp; atmospheric visual storytelling.</p>
+              </div>
+              <span class="craft-arrow">→</span>
+            </button>
+
+            <button type="button" class="craft-item" role="tab" aria-selected="false" data-craft="edit" data-cursor="SELECT">
+              <span class="craft-index">04</span>
+              <div class="craft-item-body">
+                <h3>Video Editing &amp; Post-Production</h3>
+                <p>Kinetic rhythm cuts, color grading, sound design &amp; high-retention Reels / TikTok production.</p>
+              </div>
+              <span class="craft-arrow">→</span>
+            </button>
+          </div>
+
+          <!-- Interactive 3D Tilt Preview Stage -->
+          <div class="craft-stage tilt-card" id="craft-stage" data-cursor="INSPECT">
+            <div class="craft-stage-bg">
+              <canvas id="craft-canvas" aria-hidden="true"></canvas>
+            </div>
+            <div class="craft-stage-content">
+              <div class="craft-stage-top">
+                <span class="stage-code" id="craft-code">SYS // 01_ENGINEERING</span>
+                <span class="stage-badge" id="craft-badge">CORE PILLAR</span>
+              </div>
+
+              <div class="craft-stage-center">
+                <h3 class="stage-title" id="craft-title">Creative Web Dev &amp; IT Engineering</h3>
+                <p class="stage-desc" id="craft-desc">
+                  Building fast, interactive web architectures and scalable digital software — from flagship creative websites like Luminous Foto and XiteLabs to utility applications like Sasave.
+                </p>
+              </div>
+
+              <div class="craft-stage-meta">
+                <div class="stage-tags" id="craft-tags">
+                  <span>Interactive Frontend</span>
+                  <span>Full-Stack Web</span>
+                  <span>UI/UX Systems</span>
+                  <span>App Development</span>
+                  <span>IT Architecture</span>
+                </div>
+                <div class="stage-metric">
+                  <span class="metric-label">ACTIVE VENTURE</span>
+                  <strong class="metric-value" id="craft-venture">XiteHub Dev &amp; XiteLabs</strong>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: SELECTED DIGITAL WORKS (WEBSITES & APPS) -->
+    <section class="section works-section" id="works">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="section-kicker">
+            <span class="index-num">02</span>
+            <span>SELECTED DIGITAL PRODUCTS</span>
+          </div>
+          <div class="section-title-row">
+            <h2 class="section-title">
+              WEBSITES &amp;<br />
+              <span class="text-accent">APPLICATIONS.</span>
+            </h2>
+            <p class="section-lead">
+              Hover to preview live architecture. Click any project to inspect the interactive case study or launch the live deployment.
+            </p>
+          </div>
+        </div>
+
+        <div class="works-list" id="works-list">
+          <!-- Floating Cursor-Tracking Preview Card (Desktop) -->
+          <div class="work-hover-preview" id="work-hover-preview" aria-hidden="true">
+            <div class="preview-browser-bar">
+              <i></i><i></i><i></i>
+              <span id="preview-url">luminousfoto.web.id</span>
+            </div>
+            <div class="preview-visual" id="preview-visual">
+              <span class="preview-tag" id="preview-tag">WEB PLATFORM</span>
+              <strong class="preview-title" id="preview-title">LUMINOUS FOTO</strong>
+              <span class="preview-sub" id="preview-sub">Photography Studio &amp; Booking Experience</span>
+            </div>
+          </div>
+
+          <!-- Project 01 -->
+          <article class="work-row reveal" data-work-id="luminousfoto" data-cursor="INSPECT" tabindex="0">
+            <div class="work-row-left">
+              <span class="work-num">01</span>
+              <div class="work-info">
+                <h3 class="work-name">Luminous Foto</h3>
+                <span class="work-domain">luminousfoto.web.id</span>
+              </div>
+            </div>
+            <div class="work-row-mid">
+              <span class="work-pill">Website</span>
+              <span class="work-pill">Creative Studio</span>
+              <span class="work-pill">Booking UX</span>
+            </div>
+            <div class="work-row-right">
+              <span class="work-year">2025–26</span>
+              <a href="https://luminousfoto.web.id" target="_blank" rel="noopener noreferrer" class="work-ext-btn magnetic" data-cursor="OPEN" aria-label="Visit luminousfoto.web.id" onclick="event.stopPropagation()">↗</a>
+            </div>
+          </article>
+
+          <!-- Project 02 -->
+          <article class="work-row reveal" data-work-id="xitelabs" data-cursor="INSPECT" tabindex="0">
+            <div class="work-row-left">
+              <span class="work-num">02</span>
+              <div class="work-info">
+                <h3 class="work-name">XiteLabs</h3>
+                <span class="work-domain">xitelabs.web.id</span>
+              </div>
+            </div>
+            <div class="work-row-mid">
+              <span class="work-pill">Website</span>
+              <span class="work-pill">Web Engineering</span>
+              <span class="work-pill">Digital Lab</span>
+            </div>
+            <div class="work-row-right">
+              <span class="work-year">2025–26</span>
+              <a href="https://xitelabs.web.id" target="_blank" rel="noopener noreferrer" class="work-ext-btn magnetic" data-cursor="OPEN" aria-label="Visit xitelabs.web.id" onclick="event.stopPropagation()">↗</a>
+            </div>
+          </article>
+
+          <!-- Project 03 -->
+          <article class="work-row reveal" data-work-id="sasave" data-cursor="INSPECT" tabindex="0">
+            <div class="work-row-left">
+              <span class="work-num">03</span>
+              <div class="work-info">
+                <h3 class="work-name">Sasave</h3>
+                <span class="work-domain">Digital Application</span>
+              </div>
+            </div>
+            <div class="work-row-mid">
+              <span class="work-pill accent-pill">Application</span>
+              <span class="work-pill">Software Product</span>
+              <span class="work-pill">UI Engineering</span>
+            </div>
+            <div class="work-row-right">
+              <span class="work-year">2025–26</span>
+              <button type="button" class="work-ext-btn magnetic" data-cursor="DETAIL" aria-label="Inspect Sasave App">＋</button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: FASHION GRAPHIC DESIGN ARCHIVE (DRAGGABLE LOOKBOOK RAIL) -->
+    <section class="section fashion-section" id="fashion">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="section-kicker">
+            <span class="index-num">03</span>
+            <span>GRAPHIC DESIGN // FASHION ARCHIVE (DUMMY SHOWCASE)</span>
+          </div>
+          <div class="section-title-row">
+            <h2 class="section-title">
+              FASHION GRAPHIC<br />
+              <span class="text-outline">ATELIER.</span>
+            </h2>
+            <div class="fashion-controls">
+              <div class="filter-group" id="fashion-filters" role="group" aria-label="Filter fashion designs">
+                <button type="button" class="filter-btn is-active" data-filter="all" data-cursor="FILTER">All</button>
+                <button type="button" class="filter-btn" data-filter="streetwear" data-cursor="FILTER">Streetwear</button>
+                <button type="button" class="filter-btn" data-filter="lookbook" data-cursor="FILTER">Lookbook</button>
+                <button type="button" class="filter-btn" data-filter="apparel" data-cursor="FILTER">Apparel</button>
+                <button type="button" class="filter-btn" data-filter="campaign" data-cursor="FILTER">Campaign</button>
+              </div>
+              <div class="rail-nav">
+                <button type="button" class="rail-btn magnetic" id="rail-prev" data-cursor="PREV" aria-label="Scroll gallery left">←</button>
+                <button type="button" class="rail-btn magnetic" id="rail-next" data-cursor="NEXT" aria-label="Scroll gallery right">→</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Full-bleed Draggable Horizontal Lookbook Rail -->
+      <div class="fashion-rail-wrap">
+        <div class="fashion-rail" id="fashion-rail" data-cursor="DRAG">
+          <!-- Card 01 -->
+          <article class="fashion-card tilt-card" data-category="streetwear" data-fashion-id="neo-jakarta" tabindex="0">
+            <div class="fashion-media">
+              <img src="assets/fashion/fashion-01.jpg" alt="NEO-JAKARTA 01 — Streetwear Graphic Design Dummy" loading="lazy" draggable="false" />
+              <span class="fashion-badge">DUMMY 01 // STREETWEAR</span>
+            </div>
+            <div class="fashion-meta">
+              <div>
+                <h3>NEO-JAKARTA 01</h3>
+                <p>Oversized Capsule Graphic &amp; Swiss Poster</p>
+              </div>
+              <span class="fashion-open">↗</span>
+            </div>
+          </article>
+
+          <!-- Card 02 -->
+          <article class="fashion-card tilt-card" data-category="lookbook" data-fashion-id="kinetic-archive" tabindex="0">
+            <div class="fashion-media">
+              <img src="assets/fashion/fashion-02.jpg" alt="KINETIC ARCHIVE — Fashion Lookbook Editorial Dummy" loading="lazy" draggable="false" />
+              <span class="fashion-badge">DUMMY 02 // LOOKBOOK</span>
+            </div>
+            <div class="fashion-meta">
+              <div>
+                <h3>KINETIC ARCHIVE</h3>
+                <p>Editorial Lookbook &amp; Chrome Typography</p>
+              </div>
+              <span class="fashion-open">↗</span>
+            </div>
+          </article>
+
+          <!-- Card 03 -->
+          <article class="fashion-card tilt-card" data-category="apparel" data-fashion-id="void-atelier" tabindex="0">
+            <div class="fashion-media">
+              <img src="assets/fashion/fashion-03.jpg" alt="VOID ATELIER — Apparel Print Graphic Design Dummy" loading="lazy" draggable="false" />
+              <span class="fashion-badge">DUMMY 03 // APPAREL</span>
+            </div>
+            <div class="fashion-meta">
+              <div>
+                <h3>VOID ATELIER</h3>
+                <p>Sculptural Tee Graphic &amp; Brand Identity</p>
+              </div>
+              <span class="fashion-open">↗</span>
+            </div>
+          </article>
+
+          <!-- Card 04 -->
+          <article class="fashion-card tilt-card" data-category="campaign" data-fashion-id="luminous-form" tabindex="0">
+            <div class="fashion-media">
+              <img src="assets/fashion/fashion-04.jpg" alt="LUMINOUS FORM — Fashion Campaign Key Visual Dummy" loading="lazy" draggable="false" />
+              <span class="fashion-badge">DUMMY 04 // CAMPAIGN</span>
+            </div>
+            <div class="fashion-meta">
+              <div>
+                <h3>LUMINOUS FORM</h3>
+                <p>Campaign Key Visual &amp; Studio Lighting</p>
+              </div>
+              <span class="fashion-open">↗</span>
+            </div>
+          </article>
+
+          <!-- Card 05: Generative Swiss Typographic Apparel Poster (Dummy) -->
+          <article class="fashion-card tilt-card" data-category="streetwear" data-fashion-id="frsx-drop-05" tabindex="0">
+            <div class="fashion-media fashion-poster-art poster-volt">
+              <div class="poster-grid-lines" aria-hidden="true"></div>
+              <div class="poster-top-bar">
+                <span>FRSX // DROP 05</span>
+                <span>FW26</span>
+              </div>
+              <div class="poster-hero-type">
+                <span>MONOLITH</span>
+                <span class="poster-stroke">SILHOUETTE</span>
+                <span>SERIES</span>
+              </div>
+              <div class="poster-bottom-bar">
+                <span>HEAVYWEIGHT 320GSM</span>
+                <span>NAKUMA CREATIVE</span>
+              </div>
+              <span class="fashion-badge">DUMMY 05 // STREETWEAR</span>
+            </div>
+            <div class="fashion-meta">
+              <div>
+                <h3>MONOLITH DROP 05</h3>
+                <p>Backprint Typographic System &amp; Hangtag</p>
+              </div>
+              <span class="fashion-open">↗</span>
+            </div>
+          </article>
+
+          <!-- Card 06: Generative Editorial Campaign Poster (Dummy) -->
+          <article class="fashion-card tilt-card" data-category="apparel" data-fashion-id="nakuma-edition" tabindex="0">
+            <div class="fashion-media fashion-poster-art poster-infrared">
+              <div class="poster-orb" aria-hidden="true"></div>
+              <div class="poster-top-bar">
+                <span>ARCHIVE // 06</span>
+                <span>EDITION 01</span>
+              </div>
+              <div class="poster-hero-type">
+                <span>NOCTURNE</span>
+                <span class="poster-stroke">UNIFORM</span>
+                <span>STUDIO</span>
+              </div>
+              <div class="poster-bottom-bar">
+                <span>VISUAL DIRECTION</span>
+                <span>FRSEXITE ATELIER</span>
+              </div>
+              <span class="fashion-badge">DUMMY 06 // APPAREL</span>
+            </div>
+            <div class="fashion-meta">
+              <div>
+                <h3>NOCTURNE UNIFORM</h3>
+                <p>Capsule Lookbook &amp; Packaging Graphics</p>
+              </div>
+              <span class="fashion-open">↗</span>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <div class="container">
+        <div class="rail-footer-hint">
+          <span>← DRAG HORIZONTALLY OR CLICK ANY PIECE TO EXPAND →</span>
+          <span class="mono-dim">PLACEHOLDER ARCHIVE READY FOR REAL ASSETS</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 5: THE FRSEXITE ECOSYSTEM (BRANDS & SOCIAL MATRIX) -->
+    <section class="section ecosystem-section" id="ecosystem">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="section-kicker">
+            <span class="index-num">04</span>
+            <span>DIGITAL FOOTPRINT &amp; VENTURES</span>
+          </div>
+          <div class="section-title-row">
+            <h2 class="section-title">
+              THE FRSEXITE<br />
+              <span class="text-accent">ECOSYSTEM.</span>
+            </h2>
+            <p class="section-lead">
+              Every brand, studio, social channel, website, and application built and operated by Nakubima Arbiansyah.
+            </p>
+          </div>
+        </div>
+
+        <div class="eco-grid" id="eco-grid">
+          <!-- Instagram Hub (Wide Bento) -->
+          <div class="eco-card eco-wide spotlight-card reveal">
+            <div class="eco-card-header">
+              <span class="eco-platform-tag">INSTAGRAM NETWORK</span>
+              <span class="eco-count">06 ACCOUNTS</span>
+            </div>
+            <div class="eco-links-grid">
+              <a href="https://instagram.com/frsexite" target="_blank" rel="noopener noreferrer" class="eco-link-item" data-cursor="IG">
+                <div>
+                  <strong>FrseXite</strong>
+                  <span>@frsexite — Flagship Brand</span>
+                </div>
+                <span class="eco-arrow">↗</span>
+              </a>
+              <a href="https://instagram.com/nakumadigitalstudio" target="_blank" rel="noopener noreferrer" class="eco-link-item" data-cursor="IG">
+                <div>
+                  <strong>Nakuma Digital Studio</strong>
+                  <span>Digital &amp; Web Studio</span>
+                </div>
+                <span class="eco-arrow">↗</span>
+              </a>
+              <a href="https://instagram.com/xitehubdev" target="_blank" rel="noopener noreferrer" class="eco-link-item" data-cursor="IG">
+                <div>
+                  <strong>XiteHub Dev</strong>
+                  <span>Development &amp; IT Hub</span>
+                </div>
+                <span class="eco-arrow">↗</span>
+              </a>
+              <a href="https://instagram.com/nakumacreative" target="_blank" rel="noopener noreferrer" class="eco-link-item" data-cursor="IG">
+                <div>
+                  <strong>Nakuma Creative</strong>
+                  <span>Graphic &amp; Creative Agency</span>
+                </div>
+                <span class="eco-arrow">↗</span>
+              </a>
+              <a href="https://instagram.com/luminousfoto" target="_blank" rel="noopener noreferrer" class="eco-link-item" data-cursor="IG">
+                <div>
+                  <strong>Luminous Foto</strong>
+                  <span>Photography &amp; Visual Studio</span>
+                </div>
+                <span class="eco-arrow">↗</span>
+              </a>
+              <a href="https://instagram.com/luminousorganizer" target="_blank" rel="noopener noreferrer" class="eco-link-item" data-cursor="IG">
+                <div>
+                  <strong>Luminous Organizer</strong>
+                  <span>Event &amp; Creative Organizer</span>
+                </div>
+                <span class="eco-arrow">↗</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- TikTok Hub -->
+          <div class="eco-card spotlight-card reveal">
+            <div class="eco-card-header">
+              <span class="eco-platform-tag tag-coral">TIKTOK CHANNELS</span>
+              <span class="eco-count">02</span>
+            </div>
+            <div class="eco-stack">
+              <a href="https://tiktok.com/@luminousfoto" target="_blank" rel="noopener noreferrer" class="eco-link-item" data-cursor="TIKTOK">
+                <div>
+                  <strong>Luminous Foto</strong>
+                  <span>Visual Reels &amp; Behind The Lens</span>
+                </div>
+                <span class="eco-arrow">↗</span>
+              </a>
+              <a href="https://tiktok.com/@frsexite" target="_blank" rel="noopener noreferrer" class="eco-link-item" data-cursor="TIKTOK">
+                <div>
+                  <strong>FrseXite</strong>
+                  <span>Tech, Design &amp; Creative Edits</span>
+                </div>
+                <span class="eco-arrow">↗</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Websites & App Hub -->
+          <div class="eco-card spotlight-card reveal">
+            <div class="eco-card-header">
+              <span class="eco-platform-tag tag-volt">WEB &amp; APPS</span>
+              <span class="eco-count">03</span>
+            </div>
+            <div class="eco-stack">
+              <a href="https://luminousfoto.web.id" target="_blank" rel="noopener noreferrer" class="eco-link-item" data-cursor="WEB">
+                <div>
+                  <strong>luminousfoto.web.id</strong>
+                  <span>Live Website</span>
+                </div>
+                <span class="eco-arrow">↗</span>
+              </a>
+              <a href="https://xitelabs.web.id" target="_blank" rel="noopener noreferrer" class="eco-link-item" data-cursor="WEB">
+                <div>
+                  <strong>xitelabs.web.id</strong>
+                  <span>Live Website</span>
+                </div>
+                <span class="eco-arrow">↗</span>
+              </a>
+              <button type="button" class="eco-link-item eco-btn-item" data-work-trigger="sasave" data-cursor="APP">
+                <div>
+                  <strong>Sasave</strong>
+                  <span>Digital Application</span>
+                </div>
+                <span class="eco-arrow">＋</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 6: INTERACTIVE CONTACT & WHATSAPP BRIEF BUILDER -->
+    <section class="section contact-section" id="contact">
+      <div class="container">
+        <div class="contact-box spotlight-card reveal">
+          <div class="contact-left">
+            <div class="section-kicker">
+              <span class="index-num">05</span>
+              <span>INITIATE COLLABORATION</span>
+            </div>
+            <h2 class="contact-title">
+              LET'S CREATE<br />
+              SOMETHING <span class="text-accent">UNREAL.</span>
+            </h2>
+            <p class="contact-sub">
+              Need an interactive website, fashion graphic collection, commercial shoot, or high-impact video edit?
+              Build your quick brief and launch directly to Nakubima Arbiansyah on WhatsApp.
+            </p>
+
+            <div class="direct-contact-bar">
+              <a href="https://wa.me/6287868968088" target="_blank" rel="noopener noreferrer" class="wa-direct-pill magnetic" data-cursor="CHAT">
+                <span class="pulse-dot"></span>
+                <span>WA: +62 878-6896-8088</span>
+              </a>
+              <button type="button" class="copy-wa-btn magnetic" id="copy-wa-btn" data-cursor="COPY">
+                <span>Copy 087868968088</span>
+              </button>
+            </div>
+          </div>
+
+          <form class="brief-form" id="wa-brief-form">
+            <div class="form-group">
+              <label class="form-label">1. SELECT SERVICES NEEDED</label>
+              <div class="scope-chips" id="scope-chips">
+                <button type="button" class="scope-chip is-selected" data-scope="Web Development">Web Development</button>
+                <button type="button" class="scope-chip" data-scope="App / IT System">App / IT System</button>
+                <button type="button" class="scope-chip" data-scope="Fashion Graphic Design">Fashion Graphic Design</button>
+                <button type="button" class="scope-chip" data-scope="Photography & Videography">Photo &amp; Videography</button>
+                <button type="button" class="scope-chip" data-scope="Video Editing">Video Editing</button>
+                <button type="button" class="scope-chip" data-scope="Full Brand Package">Full Brand Package</button>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="client-name" class="form-label">2. YOUR NAME / BRAND</label>
+                <input type="text" id="client-name" name="name" placeholder="e.g. Studio / Brand Name" autocomplete="name" />
+              </div>
+              <div class="form-group">
+                <label for="client-budget" class="form-label">3. TIMELINE</label>
+                <input type="text" id="client-budget" name="timeline" placeholder="e.g. This Month / Flexible" />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="client-idea" class="form-label">4. PROJECT BRIEF</label>
+              <textarea id="client-idea" name="idea" rows="3" placeholder="Tell Nakubima about your project vision..."></textarea>
+            </div>
+
+            <button type="submit" class="btn-primary btn-full magnetic" data-cursor="SEND">
+              <span>Launch WhatsApp Brief</span>
+              <span class="btn-icon">↗</span>
+            </button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-col">
+          <span class="footer-label">CREATIVE DIRECTOR &amp; ENGINEER</span>
+          <strong>Nakubima Arbiansyah</strong>
+        </div>
+        <div class="footer-col">
+          <span class="footer-label">WHATSAPP</span>
+          <a href="https://wa.me/6287868968088" target="_blank" rel="noopener noreferrer">0878-6896-8088 ↗</a>
+        </div>
+        <div class="footer-col">
+          <span class="footer-label">FLAGSHIP WEB</span>
+          <div class="footer-inline-links">
+            <a href="https://luminousfoto.web.id" target="_blank" rel="noopener noreferrer">luminousfoto.web.id</a>
+            <span>/</span>
+            <a href="https://xitelabs.web.id" target="_blank" rel="noopener noreferrer">xitelabs.web.id</a>
+          </div>
+        </div>
+        <div class="footer-col footer-right">
+          <a href="#hero" class="back-to-top magnetic" data-cursor="TOP">BACK TO TOP ↑</a>
+        </div>
+      </div>
+
+      <div class="footer-giant" aria-hidden="true">FRSEXITE®</div>
+
+      <div class="footer-bottom">
+        <span>© 2026 FRSEXITE — NAKUBIMA ARBIANSYAH. ALL RIGHTS RESERVED.</span>
+        <span>DESIGNED &amp; ENGINEERED FOR INTERACTION</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- NATIVE HTML <dialog> MODAL FOR PROJECT DETAILS & FASHION LIGHTBOX -->
+  <dialog class="detail-modal" id="detail-modal" aria-labelledby="modal-title">
+    <div class="modal-shell">
+      <div class="modal-header">
+        <span class="modal-kicker" id="modal-kicker">PROJECT // 01</span>
+        <button type="button" class="modal-close magnetic" id="modal-close" data-cursor="CLOSE" aria-label="Close modal">ESC ✕</button>
+      </div>
+      <div class="modal-body" id="modal-body">
+        <!-- Populated dynamically by JS -->
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/main.js" defer></script>
+</body>
+</html>
