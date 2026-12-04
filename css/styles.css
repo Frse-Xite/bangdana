@@ -63,11 +63,29 @@ body.is-loading {
 }
 
 @media (hover: hover) and (pointer: fine) {
-  body.has-custom-cursor,
-  body.has-custom-cursor a,
-  body.has-custom-cursor button {
+  body.has-custom-cursor:not(.is-modal-open),
+  body.has-custom-cursor:not(.is-modal-open) a,
+  body.has-custom-cursor:not(.is-modal-open) button {
     cursor: none !important;
   }
+}
+
+/* Always restore native pointer inside <dialog> Top Layer & iframes */
+body.is-modal-open .cursor-dot,
+body.is-modal-open .cursor-ring {
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+
+dialog[open],
+dialog[open] * {
+  cursor: auto;
+}
+
+dialog[open] a,
+dialog[open] button,
+dialog[open] [role='button'] {
+  cursor: pointer !important;
 }
 
 ::selection {
@@ -2230,6 +2248,436 @@ body.has-custom-cursor .cursor-ring {
   object-position: top center;
 }
 
+/* ==========================================================================
+   SECTION 3B: PHOTOGRAPHY & VIDEOGRAPHY REELS
+   ========================================================================== */
+.visuals-section {
+  border-top: 1px solid var(--border);
+  background: linear-gradient(180deg, rgba(10, 10, 14, 0.7) 0%, var(--bg) 100%);
+}
+
+.visuals-subbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-bottom: 1.5rem;
+  padding-bottom: 0.9rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.visuals-subbar-video {
+  margin-top: 4rem;
+}
+
+.subbar-label {
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  letter-spacing: 0.14em;
+  color: var(--volt);
+}
+
+.photo-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.35rem;
+}
+
+.photo-card {
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  background: var(--bg-elev);
+  overflow: hidden;
+  transition: border-color 0.3s ease, transform 0.35s var(--ease-expo);
+}
+
+.photo-card.is-hidden {
+  display: none;
+}
+
+.photo-card:hover {
+  border-color: rgba(216, 255, 46, 0.5);
+}
+
+.photo-media {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background: #0b0b0f;
+}
+
+.photo-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.7s var(--ease-expo);
+}
+
+.photo-card:hover .photo-media img {
+  transform: scale(1.06);
+}
+
+.photo-tag {
+  position: absolute;
+  top: 0.75rem;
+  left: 0.75rem;
+  padding: 0.28rem 0.65rem;
+  border-radius: 999px;
+  background: rgba(6, 6, 8, 0.78);
+  backdrop-filter: blur(8px);
+  border: 1px solid var(--border-strong);
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.1em;
+  color: var(--volt);
+}
+
+.photo-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.85rem;
+  padding: 1.1rem 1.2rem;
+}
+
+.photo-meta h3 {
+  font-family: var(--font-display);
+  font-size: 1.08rem;
+  font-weight: 700;
+}
+
+.photo-meta p {
+  font-size: 0.78rem;
+  color: var(--ink-muted);
+  margin-top: 0.15rem;
+}
+
+.photo-spec {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: var(--ink-dim);
+  white-space: nowrap;
+}
+
+/* Videography 16:9 Cinema Cards */
+.video-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.5rem;
+}
+
+.video-card {
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  background: var(--bg-elev);
+  overflow: hidden;
+  transition: border-color 0.3s ease, transform 0.35s var(--ease-expo);
+}
+
+.video-card:hover {
+  border-color: rgba(255, 77, 45, 0.55);
+}
+
+.video-media {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: #060608;
+}
+
+.video-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: brightness(0.88);
+  transition: transform 0.7s var(--ease-expo), filter 0.35s ease;
+}
+
+.video-card:hover .video-media img {
+  transform: scale(1.05);
+  filter: brightness(1);
+}
+
+.video-hud-top {
+  position: absolute;
+  top: 0.85rem;
+  left: 0.85rem;
+  right: 0.85rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.1em;
+}
+
+.rec-pill,
+.tc-pill {
+  padding: 0.28rem 0.65rem;
+  border-radius: 999px;
+  background: rgba(6, 6, 8, 0.78);
+  backdrop-filter: blur(8px);
+  border: 1px solid var(--border-strong);
+}
+
+.rec-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  color: var(--ink);
+}
+
+.rec-pill i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--coral);
+  animation: pulseGlow 1.5s infinite;
+}
+
+.video-play-ring {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: rgba(6, 6, 8, 0.72);
+  border: 1.5px solid var(--volt);
+  color: var(--volt);
+  display: grid;
+  place-items: center;
+  font-size: 1.2rem;
+  padding-left: 4px;
+  backdrop-filter: blur(8px);
+  transition: transform 0.3s var(--ease-expo), background-color 0.25s ease, color 0.25s ease;
+}
+
+.video-card:hover .video-play-ring {
+  transform: translate(-50%, -50%) scale(1.12);
+  background: var(--volt);
+  color: #060608;
+}
+
+.video-meta {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.25rem 1.35rem;
+}
+
+.video-cat {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.14em;
+  color: var(--coral);
+  margin-bottom: 0.3rem;
+}
+
+.video-meta h3 {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.video-meta p {
+  font-size: 0.84rem;
+  color: var(--ink-muted);
+  margin-top: 0.3rem;
+}
+
+/* Brand Logos Strip (PNGs) */
+.logos-strip {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.logo-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  padding: 1.35rem 1rem;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  background: rgba(255, 255, 255, 0.025);
+  transition: border-color 0.25s ease, transform 0.3s var(--ease-expo), background-color 0.25s ease;
+}
+
+.logo-card:hover {
+  border-color: rgba(216, 255, 46, 0.45);
+  background: rgba(216, 255, 46, 0.05);
+  transform: translateY(-4px);
+}
+
+.logo-circle {
+  width: 68px;
+  height: 68px;
+  object-fit: contain;
+  border-radius: 50%;
+}
+
+.logo-wide {
+  height: 54px;
+  max-width: 155px;
+  object-fit: contain;
+}
+
+.logo-card span {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  color: var(--ink-muted);
+  text-align: center;
+}
+
+.eco-link-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+}
+
+.eco-mini-logo {
+  width: 34px;
+  height: 34px;
+  object-fit: contain;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.eco-mini-wide {
+  border-radius: 6px;
+  width: 44px;
+}
+
+.eco-mini-monogram {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--volt);
+  color: #060608;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 0.78rem;
+  flex-shrink: 0;
+}
+
+/* SaSave Multi-Screen App Gallery inside Modal */
+.app-screens-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.85rem;
+  margin-bottom: 1.4rem;
+}
+
+.app-screen-card {
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid var(--border-strong);
+  background: #08080c;
+}
+
+.app-screen-card img {
+  width: 100%;
+  aspect-ratio: 9 / 19;
+  object-fit: cover;
+  object-position: top center;
+}
+
+.app-screen-card span {
+  display: block;
+  text-align: center;
+  padding: 0.45rem 0.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  color: var(--ink-muted);
+  border-top: 1px solid var(--border);
+}
+
+/* Simulated Cinema Reel Player inside Modal */
+.cinema-player {
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  border: 1px solid var(--border-strong);
+  background: #050507;
+  margin-bottom: 1.35rem;
+}
+
+.cinema-stage {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+}
+
+.cinema-stage img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 8s linear;
+}
+
+.cinema-player.is-playing .cinema-stage img {
+  transform: scale(1.1);
+}
+
+.cinema-controls {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  padding: 0.75rem 1rem;
+  background: rgba(255, 255, 255, 0.04);
+  border-top: 1px solid var(--border);
+}
+
+.cinema-play-btn {
+  padding: 0.35rem 0.8rem;
+  border-radius: 999px;
+  background: var(--volt);
+  color: #060608;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+}
+
+.cinema-bar-track {
+  flex: 1;
+  height: 4px;
+  border-radius: 99px;
+  background: rgba(255, 255, 255, 0.14);
+  overflow: hidden;
+}
+
+.cinema-bar-fill {
+  width: 0%;
+  height: 100%;
+  background: linear-gradient(90deg, var(--volt), var(--coral));
+  transition: width 0.2s linear;
+}
+
+.cinema-tc {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--ink-muted);
+}
+
+.modal-photo-img {
+  width: 100%;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  margin-bottom: 1.25rem;
+}
+
 /* Toast Notification */
 .toast {
   position: fixed;
@@ -2272,8 +2720,14 @@ body.has-custom-cursor .cursor-ring {
   .hero-bottom-grid,
   .craft-grid,
   .contact-box,
-  .modal-grid {
+  .modal-grid,
+  .photo-grid,
+  .video-grid {
     grid-template-columns: 1fr;
+  }
+
+  .logos-strip {
+    grid-template-columns: repeat(3, 1fr);
   }
 
   .eco-links-grid {
@@ -2316,7 +2770,9 @@ body.has-custom-cursor .cursor-ring {
   .eco-grid,
   .eco-links-grid,
   .form-row,
-  .footer-top {
+  .footer-top,
+  .logos-strip,
+  .app-screens-grid {
     grid-template-columns: 1fr;
   }
 

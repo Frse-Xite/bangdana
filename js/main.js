@@ -651,16 +651,66 @@
       tags: ['SaaS Engineering', 'Google Drive Integration', 'White-Label Gallery', 'Auto-Sort Script'],
     },
     sasave: {
-      kicker: 'DIGITAL PRODUCT // 03 — APPLICATION',
-      title: 'Sasave',
-      domain: 'Application Product',
+      kicker: 'DIGITAL PRODUCT // 03 — MOBILE APPLICATION',
+      title: 'SaSave',
+      domain: 'Your Private Financial Space — by XiteHUB Developer',
       url: null,
-      screenshot: null,
-      tag: 'APPLICATION',
-      sub: 'Utility Software & Digital Experience',
-      gradient: 'radial-gradient(circle at 75% 75%, rgba(216,255,46,0.28), transparent 55%), linear-gradient(145deg, #0f1614, #060609)',
-      desc: 'Sasave adalah aplikasi digital yang dikembangkan oleh Nakubima Arbiansyah (FrseXite) — menggabungkan rekayasa antarmuka yang bersih dengan kecepatan workflow digital harian.',
-      tags: ['Application Development', 'Software Engineering', 'Product Design', 'FrseXite'],
+      screenshot: 'assets/works/sasave-1.jpg',
+      appScreens: [
+        { img: 'assets/works/sasave-1.jpg', label: '01 / Dashboard & Cashflow' },
+        { img: 'assets/works/sasave-2.jpg', label: '02 / Tambah Transaksi & Alokasi' },
+        { img: 'assets/works/sasave-3.jpg', label: '03 / Profil & Kunci Biometrik' },
+      ],
+      tag: 'MOBILE APP',
+      sub: 'Private & Shared Financial Management',
+      gradient: 'radial-gradient(circle at 75% 75%, rgba(168,85,247,0.34), transparent 55%), linear-gradient(145deg, #151020, #060609)',
+      desc: 'SaSave ("Your Private Financial Space") adalah aplikasi manajemen keuangan pribadi dan bersama yang dikembangkan oleh XiteHUB Developer (Nakubima Arbiansyah) — lengkap dengan pemisahan dompet pribadi & bersama, pencatatan pemasukan/pengeluaran, tabungan wajib, dana darurat, grafik cashflow, dan kunci biometrik.',
+      tags: ['Mobile App', 'Personal & Shared Finance', 'Cashflow Analytics', 'Biometric Lock', 'XiteHUB Developer'],
+    },
+  };
+
+  const PHOTO_DATA = {
+    'wedding-id': {
+      kicker: 'PHOTOGRAPHY // WEDDING KHAS INDONESIA',
+      title: 'Sacred Javanese Vows',
+      img: 'assets/photo/photo-wedding.jpg',
+      desc: 'Dokumentasi wedding editorial khas Indonesia dengan balutan kebaya & beskap modern, pencahayaan golden-hour hangat, serta komposisi fine-art yang timeless khas Luminous Foto.',
+      tags: ['Indonesian Wedding', '50mm f/1.4', 'Golden Hour', 'Luminous Foto', 'Dummy Showcase'],
+    },
+    'prewedding-id': {
+      kicker: 'PHOTOGRAPHY // PREWEDDING INDONESIA',
+      title: 'Highland Golden Mist',
+      img: 'assets/photo/photo-prewedding.jpg',
+      desc: 'Sesi prewedding outdoor bernuansa dataran tinggi vulkanik Indonesia dengan kabut pagi, sunbeam dramatis, dan tone warna film yang hangat serta romantis.',
+      tags: ['Prewedding Outdoor', '35mm f/1.8', 'Film Color Grade', 'Luminous Foto', 'Dummy Showcase'],
+    },
+    'event-id': {
+      kicker: 'PHOTOGRAPHY // EVENT & GALA DOCUMENTARY',
+      title: 'Nocturne Gala Documentary',
+      img: 'assets/photo/photo-event.jpg',
+      desc: 'Liputan dokumentasi event & gala malam hari dengan penangkapan momen candid, atmosfer spotlight panggung, dan bokeh pencahayaan elegan.',
+      tags: ['Event Documentary', '85mm f/1.8', 'Low-Light Precision', 'Luminous Organizer', 'Dummy Showcase'],
+    },
+  };
+
+  const VIDEO_DATA = {
+    'reel-wedding': {
+      kicker: 'VIDEOGRAPHY REEL // 01 — WEDDING CINEMA',
+      title: 'Golden Veil — Wedding Film Teaser',
+      img: 'assets/video/reel-wedding.jpg',
+      duration: '01:48',
+      specs: '4K 60FPS · Anamorphic Look · Kodak 2383 LUT',
+      desc: 'Dummy showreel sinematografi wedding dengan framing anamorphic, backlight golden-hour, color grading filmik, dan alur editing emosional.',
+      tags: ['Wedding Cinema', '4K 60FPS', 'Color Grading', 'Sound Design', 'Dummy Reel'],
+    },
+    'reel-commercial': {
+      kicker: 'VIDEOGRAPHY REEL // 02 — COMMERCIAL & EVENT',
+      title: 'Kinetic Stage — Event Aftermovie',
+      img: 'assets/video/reel-commercial.jpg',
+      duration: '01:12',
+      specs: '4K 120FPS · Rhythmic Cuts · Teal & Amber Grade',
+      desc: 'Dummy showreel aftermovie event & commercial visual dengan tempo editing ritmis, pencahayaan volumetrik, dan transisi dinamis untuk Reels / TikTok / YouTube.',
+      tags: ['Event Aftermovie', '4K 120FPS', 'Rhythmic Editing', 'Motion Direction', 'Dummy Reel'],
     },
   };
 
@@ -776,11 +826,28 @@
     });
   }
 
-  // Native <dialog> Modal
+  // Native <dialog> Modal (with Top-Layer Cursor Fix)
   const modal = document.getElementById('detail-modal');
   const modalKicker = document.getElementById('modal-kicker');
   const modalBody = document.getElementById('modal-body');
   const modalClose = document.getElementById('modal-close');
+  let cinemaTimer = null;
+
+  function showModalSafe() {
+    if (!modal) return;
+    previewActive = false;
+    if (previewBox) previewBox.classList.remove('is-visible');
+    document.body.classList.add('is-modal-open');
+    modal.showModal();
+  }
+
+  if (modal) {
+    modal.addEventListener('close', () => {
+      document.body.classList.remove('is-modal-open');
+      window.clearInterval(cinemaTimer);
+      cinemaTimer = null;
+    });
+  }
 
   function openWorkModal(id) {
     const work = WORKS_DATA[id];
@@ -788,8 +855,24 @@
     sfx.play('modal');
     if (modalKicker) modalKicker.textContent = work.kicker;
     if (modalBody) {
-      const previewMarkup = work.screenshot
-        ? `
+      let previewMarkup = '';
+      if (work.appScreens && work.appScreens.length > 0) {
+        previewMarkup = `
+          <div class="app-screens-grid">
+            ${work.appScreens
+              .map(
+                (s) => `
+                  <div class="app-screen-card">
+                    <img src="${s.img}" alt="${s.label}" />
+                    <span>${s.label}</span>
+                  </div>
+                `
+              )
+              .join('')}
+          </div>
+        `;
+      } else if (work.screenshot) {
+        previewMarkup = `
           <div class="modal-web-preview">
             <div class="modal-web-bar">
               <span class="modal-web-url"><i></i> ${work.domain}</span>
@@ -806,8 +889,8 @@
               <img src="${work.screenshot}" alt="Screenshot ${work.title}" />
             </div>
           </div>
-        `
-        : '';
+        `;
+      }
 
       modalBody.innerHTML = `
         ${previewMarkup}
@@ -846,7 +929,88 @@
         inquireBtn.addEventListener('click', () => modal.close());
       }
     }
-    modal.showModal();
+    showModalSafe();
+  }
+
+  function openPhotoModal(id) {
+    const item = PHOTO_DATA[id];
+    if (!item || !modal) return;
+    sfx.play('modal');
+    if (modalKicker) modalKicker.textContent = item.kicker;
+    if (modalBody) {
+      modalBody.innerHTML = `
+        <img src="${item.img}" alt="${item.title}" class="modal-photo-img" />
+        <h3 class="modal-title" id="modal-title">${item.title}</h3>
+        <p class="modal-desc">${item.desc}</p>
+        <div class="modal-tags">
+          ${item.tags.map((t) => `<span>${t}</span>`).join('')}
+        </div>
+        <div class="modal-actions">
+          <a href="https://wa.me/6287868968088?text=${encodeURIComponent(`Halo Nakubima (Luminous Foto), saya ingin booking sesi foto seperti konsep ${item.title}.`)}" target="_blank" rel="noopener noreferrer" class="btn-primary">Book Photo Session ↗</a>
+        </div>
+      `;
+    }
+    showModalSafe();
+  }
+
+  function openVideoModal(id) {
+    const item = VIDEO_DATA[id];
+    if (!item || !modal) return;
+    sfx.play('modal');
+    if (modalKicker) modalKicker.textContent = item.kicker;
+    if (modalBody) {
+      modalBody.innerHTML = `
+        <div class="cinema-player is-playing" id="cinema-player">
+          <div class="cinema-stage">
+            <img src="${item.img}" alt="${item.title}" />
+            <div class="video-hud-top">
+              <span class="rec-pill"><i></i> ${item.specs}</span>
+              <span class="tc-pill">DUMMY REEL</span>
+            </div>
+          </div>
+          <div class="cinema-controls">
+            <button type="button" class="cinema-play-btn" id="cinema-play-btn">PAUSE</button>
+            <div class="cinema-bar-track"><div class="cinema-bar-fill" id="cinema-bar-fill"></div></div>
+            <span class="cinema-tc" id="cinema-tc">00:00 / ${item.duration}</span>
+          </div>
+        </div>
+        <h3 class="modal-title" id="modal-title">${item.title}</h3>
+        <p class="modal-desc">${item.desc}</p>
+        <div class="modal-tags">
+          ${item.tags.map((t) => `<span>${t}</span>`).join('')}
+        </div>
+        <div class="modal-actions">
+          <a href="https://wa.me/6287868968088?text=${encodeURIComponent(`Halo Nakubima (FrseXite), saya tertarik dengan jasa videografi seperti reel ${item.title}.`)}" target="_blank" rel="noopener noreferrer" class="btn-primary">Book Videography ↗</a>
+        </div>
+      `;
+
+      let playing = true;
+      let pct = 0;
+      const player = document.getElementById('cinema-player');
+      const playBtn = document.getElementById('cinema-play-btn');
+      const fill = document.getElementById('cinema-bar-fill');
+      const tc = document.getElementById('cinema-tc');
+
+      window.clearInterval(cinemaTimer);
+      cinemaTimer = window.setInterval(() => {
+        if (!playing) return;
+        pct = (pct + 1.5) % 100;
+        if (fill) fill.style.width = `${pct}%`;
+        const sec = Math.floor((pct / 100) * 90);
+        const mm = String(Math.floor(sec / 60)).padStart(2, '0');
+        const ss = String(sec % 60).padStart(2, '0');
+        if (tc) tc.textContent = `${mm}:${ss} / ${item.duration}`;
+      }, 200);
+
+      if (playBtn && player) {
+        playBtn.addEventListener('click', () => {
+          playing = !playing;
+          playBtn.textContent = playing ? 'PAUSE' : 'PLAY';
+          player.classList.toggle('is-playing', playing);
+        });
+      }
+    }
+    showModalSafe();
   }
 
   function openFashionModal(id) {
@@ -871,8 +1035,45 @@
         </div>
       `;
     }
-    modal.showModal();
+    showModalSafe();
   }
+
+  // Bind Photography & Videography Cards + Filters
+  document.querySelectorAll('.photo-card').forEach((card) => {
+    const id = card.getAttribute('data-photo-id');
+    card.addEventListener('click', () => openPhotoModal(id));
+    card.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        openPhotoModal(id);
+      }
+    });
+  });
+
+  document.querySelectorAll('.video-card').forEach((card) => {
+    const id = card.getAttribute('data-video-id');
+    card.addEventListener('click', () => openVideoModal(id));
+    card.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        openVideoModal(id);
+      }
+    });
+  });
+
+  const photoFilterBtns = document.querySelectorAll('.photo-filter-btn');
+  const photoCards = document.querySelectorAll('.photo-card');
+  photoFilterBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const cat = btn.getAttribute('data-photo-filter');
+      photoFilterBtns.forEach((b) => b.classList.remove('is-active'));
+      btn.classList.add('is-active');
+      photoCards.forEach((card) => {
+        const cardCat = card.getAttribute('data-photo-cat');
+        card.classList.toggle('is-hidden', !(cat === 'all' || cardCat === cat));
+      });
+    });
+  });
 
   document.querySelectorAll('.work-row').forEach((row) => {
     const id = row.getAttribute('data-work-id');
@@ -1106,18 +1307,6 @@
       const waUrl = `https://wa.me/6287868968088?text=${encodeURIComponent(message)}`;
       window.open(waUrl, '_blank', 'noopener,noreferrer');
       showToast('Opening WhatsApp Brief...');
-    });
-  }
-
-  const copyWaBtn = document.getElementById('copy-wa-btn');
-  if (copyWaBtn) {
-    copyWaBtn.addEventListener('click', async () => {
-      try {
-        await navigator.clipboard.writeText('087868968088');
-        showToast('Nomor WA 087868968088 disalin!');
-      } catch {
-        showToast('WA: 087868968088');
-      }
     });
   }
 

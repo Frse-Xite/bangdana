@@ -59,6 +59,7 @@
       <nav class="main-nav" aria-label="Primary navigation">
         <a href="#craft" class="nav-link magnetic" data-cursor="GO">Craft</a>
         <a href="#works" class="nav-link magnetic" data-cursor="GO">Works</a>
+        <a href="#visuals" class="nav-link magnetic" data-cursor="GO">Photo &amp; Film</a>
         <a href="#fashion" class="nav-link magnetic" data-cursor="GO">Fashion</a>
         <a href="#ecosystem" class="nav-link magnetic" data-cursor="GO">Ecosystem</a>
         <a href="#contact" class="nav-link magnetic" data-cursor="GO">Contact</a>
@@ -98,13 +99,14 @@
         <a href="#hero" class="mobile-nav-link"><span>00</span> Home</a>
         <a href="#craft" class="mobile-nav-link"><span>01</span> The Craft</a>
         <a href="#works" class="mobile-nav-link"><span>02</span> Digital Works</a>
-        <a href="#fashion" class="mobile-nav-link"><span>03</span> Fashion Design</a>
-        <a href="#ecosystem" class="mobile-nav-link"><span>04</span> Brand Ecosystem</a>
-        <a href="#contact" class="mobile-nav-link"><span>05</span> Contact / WA</a>
+        <a href="#visuals" class="mobile-nav-link"><span>03</span> Photo &amp; Film</a>
+        <a href="#fashion" class="mobile-nav-link"><span>04</span> Fashion Design</a>
+        <a href="#ecosystem" class="mobile-nav-link"><span>05</span> Brand Ecosystem</a>
+        <a href="#contact" class="mobile-nav-link"><span>06</span> Contact</a>
       </nav>
       <div class="mobile-menu-footer">
         <a href="https://wa.me/6287868968088" target="_blank" rel="noopener noreferrer" class="btn-primary">
-          WhatsApp: 0878-6896-8088 ↗
+          Chat via WhatsApp ↗
         </a>
       </div>
     </div>
@@ -404,19 +406,146 @@
           <article class="work-row reveal" data-work-id="sasave" data-cursor="INSPECT" tabindex="0">
             <div class="work-row-left">
               <span class="work-num">03</span>
+              <div class="work-thumb work-thumb-app" aria-hidden="true">
+                <img src="assets/works/sasave-1.jpg" alt="Preview aplikasi SaSave" loading="lazy" />
+                <span class="work-thumb-pill">APP</span>
+              </div>
               <div class="work-info">
-                <h3 class="work-name">Sasave</h3>
-                <span class="work-domain">Digital Application</span>
+                <h3 class="work-name">SaSave</h3>
+                <span class="work-domain">Mobile Financial Application — by XiteHUB Developer</span>
+                <p class="work-blurb">Your Private Financial Space — kelola keuangan pribadi &amp; bersama, alokasi dompet, cashflow &amp; kunci biometrik.</p>
               </div>
             </div>
             <div class="work-row-mid">
               <span class="work-pill accent-pill">Application</span>
-              <span class="work-pill">Software Product</span>
-              <span class="work-pill">UI Engineering</span>
+              <span class="work-pill">Private &amp; Shared Finance</span>
+              <span class="work-pill">Biometric Lock</span>
             </div>
             <div class="work-row-right">
               <span class="work-year">2025–26</span>
-              <button type="button" class="work-ext-btn magnetic" data-cursor="DETAIL" aria-label="Inspect Sasave App">＋</button>
+              <button type="button" class="work-ext-btn magnetic" data-cursor="DETAIL" aria-label="Inspect SaSave App">＋</button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3B: PHOTOGRAPHY & VIDEOGRAPHY SHOWCASE -->
+    <section class="section visuals-section" id="visuals">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="section-kicker">
+            <span class="index-num">03</span>
+            <span>PHOTOGRAPHY &amp; CINEMATOGRAPHY // LUMINOUS FOTO</span>
+          </div>
+          <div class="section-title-row">
+            <h2 class="section-title">
+              PHOTO &amp;<br />
+              <span class="text-accent">CINEMA REELS.</span>
+            </h2>
+            <p class="section-lead">
+              Curated Indonesian wedding, highland prewedding, documentary event photography, and anamorphic videography reels (dummy showcase).
+            </p>
+          </div>
+        </div>
+
+        <!-- Photography Sub-header + Filter -->
+        <div class="visuals-subbar reveal">
+          <span class="subbar-label">A // PHOTOGRAPHY ARCHIVE</span>
+          <div class="filter-group" id="photo-filters" role="group" aria-label="Filter photography">
+            <button type="button" class="filter-btn photo-filter-btn is-active" data-photo-filter="all" data-cursor="FILTER">All</button>
+            <button type="button" class="filter-btn photo-filter-btn" data-photo-filter="wedding" data-cursor="FILTER">Wedding ID</button>
+            <button type="button" class="filter-btn photo-filter-btn" data-photo-filter="prewedding" data-cursor="FILTER">Prewedding</button>
+            <button type="button" class="filter-btn photo-filter-btn" data-photo-filter="event" data-cursor="FILTER">Event &amp; Gala</button>
+          </div>
+        </div>
+
+        <div class="photo-grid">
+          <article class="photo-card tilt-card reveal" data-photo-cat="wedding" data-photo-id="wedding-id" data-cursor="VIEW" tabindex="0">
+            <div class="photo-media">
+              <img src="assets/photo/photo-wedding.jpg" alt="Indonesian Javanese Wedding Editorial Photography" loading="lazy" />
+              <span class="photo-tag">WEDDING KHAS INDONESIA</span>
+            </div>
+            <div class="photo-meta">
+              <div>
+                <h3>Sacred Javanese Vows</h3>
+                <p>Modern Kebaya &amp; Beskap · Golden-Hour Editorial</p>
+              </div>
+              <span class="photo-spec">50mm f/1.4</span>
+            </div>
+          </article>
+
+          <article class="photo-card tilt-card reveal" data-photo-cat="prewedding" data-photo-id="prewedding-id" data-cursor="VIEW" tabindex="0">
+            <div class="photo-media">
+              <img src="assets/photo/photo-prewedding.jpg" alt="Indonesian Highland Prewedding Photography" loading="lazy" />
+              <span class="photo-tag">PREWEDDING INDONESIA</span>
+            </div>
+            <div class="photo-meta">
+              <div>
+                <h3>Highland Golden Mist</h3>
+                <p>Volcanic Caldera Sunrise · Fine-Art Film Tone</p>
+              </div>
+              <span class="photo-spec">35mm f/1.8</span>
+            </div>
+          </article>
+
+          <article class="photo-card tilt-card reveal" data-photo-cat="event" data-photo-id="event-id" data-cursor="VIEW" tabindex="0">
+            <div class="photo-media">
+              <img src="assets/photo/photo-event.jpg" alt="Indonesian Gala & Event Documentary Photography" loading="lazy" />
+              <span class="photo-tag">EVENT &amp; GALA</span>
+            </div>
+            <div class="photo-meta">
+              <div>
+                <h3>Nocturne Gala Documentary</h3>
+                <p>Stage Spotlights &amp; Candid Reception Ambience</p>
+              </div>
+              <span class="photo-spec">85mm f/1.8</span>
+            </div>
+          </article>
+        </div>
+
+        <!-- Videography Reels -->
+        <div class="visuals-subbar visuals-subbar-video reveal">
+          <span class="subbar-label">B // VIDEOGRAPHY &amp; FILM REELS (DUMMY SHOWREEL)</span>
+          <span class="mono-dim">CLICK TO OPEN CINEMA PREVIEW</span>
+        </div>
+
+        <div class="video-grid">
+          <article class="video-card tilt-card reveal" data-video-id="reel-wedding" data-cursor="PLAY" tabindex="0">
+            <div class="video-media">
+              <img src="assets/video/reel-wedding.jpg" alt="Wedding Cinema Showreel Still" loading="lazy" />
+              <div class="video-hud-top">
+                <span class="rec-pill"><i></i> REC · 4K 60FPS</span>
+                <span class="tc-pill">01:48</span>
+              </div>
+              <div class="video-play-ring" aria-hidden="true">▶</div>
+            </div>
+            <div class="video-meta">
+              <div>
+                <span class="video-cat">WEDDING CINEMA FILM</span>
+                <h3>Golden Veil — Wedding Highlight</h3>
+                <p>Anamorphic golden-hour storytelling, Kodak film color grading &amp; emotional sound design.</p>
+              </div>
+              <span class="fashion-open">↗</span>
+            </div>
+          </article>
+
+          <article class="video-card tilt-card reveal" data-video-id="reel-commercial" data-cursor="PLAY" tabindex="0">
+            <div class="video-media">
+              <img src="assets/video/reel-commercial.jpg" alt="Commercial & Event Aftermovie Showreel Still" loading="lazy" />
+              <div class="video-hud-top">
+                <span class="rec-pill"><i></i> REC · 4K 120FPS</span>
+                <span class="tc-pill">01:12</span>
+              </div>
+              <div class="video-play-ring" aria-hidden="true">▶</div>
+            </div>
+            <div class="video-meta">
+              <div>
+                <span class="video-cat">COMMERCIAL &amp; EVENT AFTERMOVIE</span>
+                <h3>Kinetic Stage — Showreel Cut</h3>
+                <p>High-retention rhythmic cuts, volumetric lighting cinematography &amp; teal-amber grading.</p>
+              </div>
+              <span class="fashion-open">↗</span>
             </div>
           </article>
         </div>
@@ -428,7 +557,7 @@
       <div class="container">
         <div class="section-header reveal">
           <div class="section-kicker">
-            <span class="index-num">03</span>
+            <span class="index-num">04</span>
             <span>GRAPHIC DESIGN // FASHION ARCHIVE (DUMMY SHOWCASE)</span>
           </div>
           <div class="section-title-row">
@@ -587,7 +716,7 @@
       <div class="container">
         <div class="section-header reveal">
           <div class="section-kicker">
-            <span class="index-num">04</span>
+            <span class="index-num">05</span>
             <span>DIGITAL FOOTPRINT &amp; VENTURES</span>
           </div>
           <div class="section-title-row">
@@ -601,53 +730,85 @@
           </div>
         </div>
 
+        <!-- Brand Logos Showcase Strip (PNG) -->
+        <div class="logos-strip reveal" aria-label="FrseXite Brand & Studio Logos">
+          <div class="logo-card">
+            <img src="assets/logos/nakuma-digital-studio.png" alt="Nakuma Digital Studio Logo" class="logo-circle" />
+            <span>Nakuma Digital Studio</span>
+          </div>
+          <div class="logo-card">
+            <img src="assets/logos/xitehub.png" alt="XiteHUB Logo" class="logo-circle" />
+            <span>XiteHUB Dev</span>
+          </div>
+          <div class="logo-card">
+            <img src="assets/logos/xitelabs.png" alt="XiteLabs Logo" class="logo-wide" />
+            <span>XiteLabs</span>
+          </div>
+          <div class="logo-card">
+            <img src="assets/logos/luminous-foto.png" alt="Luminous Foto Logo" class="logo-wide" />
+            <span>Luminous Foto</span>
+          </div>
+          <div class="logo-card">
+            <img src="assets/logos/lumiganizer.png" alt="Lumiganizer Logo" class="logo-circle" />
+            <span>Lumiganizer</span>
+          </div>
+        </div>
+
         <div class="eco-grid" id="eco-grid">
           <!-- Instagram Hub (Wide Bento) -->
           <div class="eco-card eco-wide spotlight-card reveal">
             <div class="eco-card-header">
               <span class="eco-platform-tag">INSTAGRAM NETWORK</span>
-              <span class="eco-count">06 ACCOUNTS</span>
+              <span class="eco-count">05 ACCOUNTS</span>
             </div>
             <div class="eco-links-grid">
               <a href="https://instagram.com/frsexite" target="_blank" rel="noopener noreferrer" class="eco-link-item" data-cursor="IG">
-                <div>
-                  <strong>FrseXite</strong>
-                  <span>@frsexite — Flagship Brand</span>
+                <div class="eco-link-brand">
+                  <span class="eco-mini-monogram">FX</span>
+                  <div>
+                    <strong>FrseXite</strong>
+                    <span>@frsexite — Flagship Brand</span>
+                  </div>
                 </div>
                 <span class="eco-arrow">↗</span>
               </a>
-              <a href="https://instagram.com/nakumadigitalstudio" target="_blank" rel="noopener noreferrer" class="eco-link-item" data-cursor="IG">
-                <div>
-                  <strong>Nakuma Digital Studio</strong>
-                  <span>Digital &amp; Web Studio</span>
+              <a href="https://instagram.com/nakuma.digital.studio" target="_blank" rel="noopener noreferrer" class="eco-link-item" data-cursor="IG">
+                <div class="eco-link-brand">
+                  <img src="assets/logos/nakuma-digital-studio.png" alt="" class="eco-mini-logo" />
+                  <div>
+                    <strong>Nakuma Digital Studio</strong>
+                    <span>@nakuma.digital.studio</span>
+                  </div>
                 </div>
                 <span class="eco-arrow">↗</span>
               </a>
-              <a href="https://instagram.com/xitehubdev" target="_blank" rel="noopener noreferrer" class="eco-link-item" data-cursor="IG">
-                <div>
-                  <strong>XiteHub Dev</strong>
-                  <span>Development &amp; IT Hub</span>
+              <a href="https://instagram.com/xitehub.dev" target="_blank" rel="noopener noreferrer" class="eco-link-item" data-cursor="IG">
+                <div class="eco-link-brand">
+                  <img src="assets/logos/xitehub.png" alt="" class="eco-mini-logo" />
+                  <div>
+                    <strong>XiteHUB Dev</strong>
+                    <span>@xitehub.dev</span>
+                  </div>
                 </div>
                 <span class="eco-arrow">↗</span>
               </a>
-              <a href="https://instagram.com/nakumacreative" target="_blank" rel="noopener noreferrer" class="eco-link-item" data-cursor="IG">
-                <div>
-                  <strong>Nakuma Creative</strong>
-                  <span>Graphic &amp; Creative Agency</span>
+              <a href="https://instagram.com/luminous.foto" target="_blank" rel="noopener noreferrer" class="eco-link-item" data-cursor="IG">
+                <div class="eco-link-brand">
+                  <img src="assets/logos/luminous-foto.png" alt="" class="eco-mini-logo eco-mini-wide" />
+                  <div>
+                    <strong>Luminous Foto</strong>
+                    <span>@luminous.foto</span>
+                  </div>
                 </div>
                 <span class="eco-arrow">↗</span>
               </a>
-              <a href="https://instagram.com/luminousfoto" target="_blank" rel="noopener noreferrer" class="eco-link-item" data-cursor="IG">
-                <div>
-                  <strong>Luminous Foto</strong>
-                  <span>Photography &amp; Visual Studio</span>
-                </div>
-                <span class="eco-arrow">↗</span>
-              </a>
-              <a href="https://instagram.com/luminousorganizer" target="_blank" rel="noopener noreferrer" class="eco-link-item" data-cursor="IG">
-                <div>
-                  <strong>Luminous Organizer</strong>
-                  <span>Event &amp; Creative Organizer</span>
+              <a href="https://instagram.com/luminous.organizer" target="_blank" rel="noopener noreferrer" class="eco-link-item" data-cursor="IG">
+                <div class="eco-link-brand">
+                  <img src="assets/logos/lumiganizer.png" alt="" class="eco-mini-logo" />
+                  <div>
+                    <strong>Luminous Organizer</strong>
+                    <span>@luminous.organizer</span>
+                  </div>
                 </div>
                 <span class="eco-arrow">↗</span>
               </a>
@@ -661,17 +822,17 @@
               <span class="eco-count">02</span>
             </div>
             <div class="eco-stack">
-              <a href="https://tiktok.com/@luminousfoto" target="_blank" rel="noopener noreferrer" class="eco-link-item" data-cursor="TIKTOK">
+              <a href="https://tiktok.com/@luminous.foto" target="_blank" rel="noopener noreferrer" class="eco-link-item" data-cursor="TIKTOK">
                 <div>
                   <strong>Luminous Foto</strong>
-                  <span>Visual Reels &amp; Behind The Lens</span>
+                  <span>@luminous.foto</span>
                 </div>
                 <span class="eco-arrow">↗</span>
               </a>
-              <a href="https://tiktok.com/@frsexite" target="_blank" rel="noopener noreferrer" class="eco-link-item" data-cursor="TIKTOK">
+              <a href="https://tiktok.com/@official.luminousfoto" target="_blank" rel="noopener noreferrer" class="eco-link-item" data-cursor="TIKTOK">
                 <div>
-                  <strong>FrseXite</strong>
-                  <span>Tech, Design &amp; Creative Edits</span>
+                  <strong>Official Luminous Foto</strong>
+                  <span>@official.luminousfoto</span>
                 </div>
                 <span class="eco-arrow">↗</span>
               </a>
@@ -701,7 +862,7 @@
               </a>
               <button type="button" class="eco-link-item eco-btn-item" data-work-trigger="sasave" data-cursor="APP">
                 <div>
-                  <strong>Sasave</strong>
+                  <strong>SaSave</strong>
                   <span>Digital Application</span>
                 </div>
                 <span class="eco-arrow">＋</span>
@@ -718,7 +879,7 @@
         <div class="contact-box spotlight-card reveal">
           <div class="contact-left">
             <div class="section-kicker">
-              <span class="index-num">05</span>
+              <span class="index-num">06</span>
               <span>INITIATE COLLABORATION</span>
             </div>
             <h2 class="contact-title">
@@ -733,11 +894,11 @@
             <div class="direct-contact-bar">
               <a href="https://wa.me/6287868968088" target="_blank" rel="noopener noreferrer" class="wa-direct-pill magnetic" data-cursor="CHAT">
                 <span class="pulse-dot"></span>
-                <span>WA: +62 878-6896-8088</span>
+                <span>Direct WhatsApp Chat ↗</span>
               </a>
-              <button type="button" class="copy-wa-btn magnetic" id="copy-wa-btn" data-cursor="COPY">
-                <span>Copy 087868968088</span>
-              </button>
+              <a href="https://instagram.com/frsexite" target="_blank" rel="noopener noreferrer" class="copy-wa-btn magnetic" data-cursor="IG">
+                <span>DM @frsexite ↗</span>
+              </a>
             </div>
           </div>
 
@@ -789,8 +950,8 @@
           <strong>Nakubima Arbiansyah</strong>
         </div>
         <div class="footer-col">
-          <span class="footer-label">WHATSAPP</span>
-          <a href="https://wa.me/6287868968088" target="_blank" rel="noopener noreferrer">0878-6896-8088 ↗</a>
+          <span class="footer-label">DIRECT CONTACT</span>
+          <a href="https://wa.me/6287868968088" target="_blank" rel="noopener noreferrer">WhatsApp Official ↗</a>
         </div>
         <div class="footer-col">
           <span class="footer-label">FLAGSHIP WEB</span>
