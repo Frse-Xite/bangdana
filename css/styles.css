@@ -1212,8 +1212,54 @@ body.has-custom-cursor .cursor-ring {
 
 .work-row-left {
   display: flex;
-  align-items: baseline;
-  gap: 1.4rem;
+  align-items: center;
+  gap: 1.25rem;
+}
+
+.work-thumb {
+  position: relative;
+  width: 148px;
+  aspect-ratio: 16 / 10;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid var(--border-strong);
+  background: #0c0c12;
+  flex-shrink: 0;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+}
+
+.work-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  transition: transform 0.6s var(--ease-expo);
+}
+
+.work-row:hover .work-thumb img {
+  transform: scale(1.08);
+}
+
+.work-thumb-pill {
+  position: absolute;
+  top: 6px;
+  left: 6px;
+  padding: 2px 6px;
+  border-radius: 999px;
+  background: rgba(6, 6, 8, 0.82);
+  border: 1px solid rgba(216, 255, 46, 0.5);
+  color: var(--volt);
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.1em;
+}
+
+.work-blurb {
+  margin-top: 0.4rem;
+  font-size: 0.82rem;
+  color: var(--ink-muted);
+  max-width: 44ch;
+  line-height: 1.45;
 }
 
 .work-num {
@@ -1338,15 +1384,39 @@ body.has-custom-cursor .cursor-ring {
 }
 
 .preview-visual {
-  height: 175px;
-  padding: 1.2rem;
+  position: relative;
+  height: 195px;
+  padding: 1.1rem;
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
-  gap: 0.35rem;
+  overflow: hidden;
   background:
     radial-gradient(circle at 85% 20%, rgba(216, 255, 46, 0.28), transparent 55%),
     linear-gradient(145deg, #12121a 0%, #07070a 100%);
+}
+
+.preview-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  z-index: 0;
+}
+
+.preview-overlay {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  padding: 0.7rem 0.8rem;
+  border-radius: 10px;
+  background: linear-gradient(180deg, rgba(6, 6, 8, 0.55), rgba(6, 6, 8, 0.88));
+  backdrop-filter: blur(6px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
 }
 
 .preview-tag {
@@ -2079,6 +2149,87 @@ body.has-custom-cursor .cursor-ring {
   gap: 0.75rem;
 }
 
+/* Modal Website Live Preview & Screenshot Frame */
+.modal-web-preview {
+  margin-bottom: 1.4rem;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-strong);
+  background: #08080c;
+  overflow: hidden;
+}
+
+.modal-web-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.65rem 0.9rem;
+  background: rgba(255, 255, 255, 0.04);
+  border-bottom: 1px solid var(--border);
+  flex-wrap: wrap;
+}
+
+.modal-web-url {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--ink-muted);
+}
+
+.modal-web-url i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--volt);
+}
+
+.modal-preview-tabs {
+  display: inline-flex;
+  gap: 0.35rem;
+}
+
+.preview-mode-btn {
+  padding: 0.28rem 0.7rem;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  color: var(--ink-muted);
+  transition: all 0.2s ease;
+}
+
+.preview-mode-btn.is-active,
+.preview-mode-btn:hover {
+  background: var(--volt);
+  border-color: var(--volt);
+  color: #060608;
+  font-weight: 600;
+}
+
+.modal-web-viewport {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  background: #050507;
+  overflow: hidden;
+}
+
+.modal-web-viewport img,
+.modal-web-viewport iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  display: block;
+}
+
+.modal-web-viewport img {
+  object-fit: cover;
+  object-position: top center;
+}
+
 /* Toast Notification */
 .toast {
   position: fixed;
@@ -2142,6 +2293,16 @@ body.has-custom-cursor .cursor-ring {
   .work-row {
     grid-template-columns: 1fr;
     gap: 1rem;
+  }
+
+  .work-row-left {
+    flex-wrap: wrap;
+    align-items: flex-start;
+  }
+
+  .work-thumb {
+    width: 100%;
+    max-width: 280px;
   }
 
   .work-row-right {

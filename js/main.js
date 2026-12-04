@@ -631,32 +631,35 @@
       title: 'Luminous Foto',
       domain: 'luminousfoto.web.id',
       url: 'https://luminousfoto.web.id',
-      tag: 'WEB PLATFORM',
-      sub: 'Photography Studio & Booking Experience',
+      screenshot: 'assets/works/luminousfoto.png',
+      tag: 'PHOTO & VIDEO STUDIO',
+      sub: 'Jasa Fotografi & Videografi Kudus',
       gradient: 'radial-gradient(circle at 80% 20%, rgba(216,255,46,0.32), transparent 55%), linear-gradient(145deg, #13131b, #060609)',
-      desc: 'Official web platform for Luminous Foto — engineered and art-directed by Nakubima Arbiansyah to showcase studio photography, visual packages, and streamlined client booking.',
-      tags: ['Web Development', 'UI/UX Direction', 'Photography Showcase', 'Responsive Performance'],
+      desc: 'Website resmi Luminous Foto ("Bringing light into Every story") — layanan fotografi & videografi profesional di Kudus untuk wedding, engagement, pre-wedding, wisuda, hingga acara spesial lengkap dengan portofolio IG/TikTok dan formulir booking online terintegrasi WhatsApp.',
+      tags: ['Web Development', 'UI/UX Direction', 'Online Booking', 'Photography Studio'],
     },
     xitelabs: {
-      kicker: 'DIGITAL PRODUCT // 02 — WEBSITE',
+      kicker: 'DIGITAL PRODUCT // 02 — SAAS WEB PLATFORM',
       title: 'XiteLabs',
       domain: 'xitelabs.web.id',
       url: 'https://xitelabs.web.id',
-      tag: 'CREATIVE TECH LAB',
-      sub: 'Web Engineering & Digital Experiments',
+      screenshot: 'assets/works/xitelabs.png',
+      tag: 'GOOGLE DRIVE PHOTO SELECTION',
+      sub: 'White-Label Client Gallery & Auto-Sort RAW/JPG',
       gradient: 'radial-gradient(circle at 25% 25%, rgba(255,77,45,0.34), transparent 55%), linear-gradient(145deg, #161116, #060609)',
-      desc: 'Digital laboratory and web engineering hub under the FrseXite / XiteHub ecosystem — focused on modern web systems, interactive prototypes, and developer solutions.',
-      tags: ['Creative Engineering', 'Full-Stack Web', 'Interactive Systems', 'XiteHub Dev'],
+      desc: 'Platform web SaaS untuk studio fotografi yang mengubah folder Google Drive menjadi galeri seleksi foto klien white-label ber-PIN tanpa perlu re-upload file — dilengkapi fitur auto-sorting file RAW/JPG otomatis via script .bat & .command.',
+      tags: ['SaaS Engineering', 'Google Drive Integration', 'White-Label Gallery', 'Auto-Sort Script'],
     },
     sasave: {
       kicker: 'DIGITAL PRODUCT // 03 — APPLICATION',
       title: 'Sasave',
       domain: 'Application Product',
       url: null,
+      screenshot: null,
       tag: 'APPLICATION',
       sub: 'Utility Software & Digital Experience',
       gradient: 'radial-gradient(circle at 75% 75%, rgba(216,255,46,0.28), transparent 55%), linear-gradient(145deg, #0f1614, #060609)',
-      desc: 'Sasave is a digital application engineered by Nakubima Arbiansyah (FrseXite) — combining clean interface engineering with practical everyday digital workflow speed.',
+      desc: 'Sasave adalah aplikasi digital yang dikembangkan oleh Nakubima Arbiansyah (FrseXite) — menggabungkan rekayasa antarmuka yang bersih dengan kecepatan workflow digital harian.',
       tags: ['Application Development', 'Software Engineering', 'Product Design', 'FrseXite'],
     },
   };
@@ -710,6 +713,7 @@
   const previewBox = document.getElementById('work-hover-preview');
   const previewUrl = document.getElementById('preview-url');
   const previewVisual = document.getElementById('preview-visual');
+  const previewImg = document.getElementById('preview-img');
   const previewTag = document.getElementById('preview-tag');
   const previewTitle = document.getElementById('preview-title');
   const previewSub = document.getElementById('preview-sub');
@@ -741,6 +745,16 @@
         if (previewTitle) previewTitle.textContent = work.title;
         if (previewSub) previewSub.textContent = work.sub;
         if (previewVisual) previewVisual.style.background = work.gradient;
+        if (previewImg) {
+          if (work.screenshot) {
+            previewImg.src = work.screenshot;
+            previewImg.alt = `Preview ${work.title}`;
+            previewImg.hidden = false;
+          } else {
+            previewImg.hidden = true;
+            previewImg.removeAttribute('src');
+          }
+        }
 
         targetPrevX = Math.min(window.innerWidth - 340, e.clientX + 28);
         targetPrevY = Math.max(90, e.clientY - 120);
@@ -774,7 +788,29 @@
     sfx.play('modal');
     if (modalKicker) modalKicker.textContent = work.kicker;
     if (modalBody) {
+      const previewMarkup = work.screenshot
+        ? `
+          <div class="modal-web-preview">
+            <div class="modal-web-bar">
+              <span class="modal-web-url"><i></i> ${work.domain}</span>
+              ${
+                work.url
+                  ? `<div class="modal-preview-tabs">
+                      <button type="button" class="preview-mode-btn is-active" data-mode="shot">Screenshot</button>
+                      <button type="button" class="preview-mode-btn" data-mode="live">Live Preview</button>
+                    </div>`
+                  : ''
+              }
+            </div>
+            <div class="modal-web-viewport" id="modal-web-viewport">
+              <img src="${work.screenshot}" alt="Screenshot ${work.title}" />
+            </div>
+          </div>
+        `
+        : '';
+
       modalBody.innerHTML = `
+        ${previewMarkup}
         <h3 class="modal-title" id="modal-title">${work.title}</h3>
         <p class="modal-desc">${work.desc}</p>
         <div class="modal-tags">
@@ -789,6 +825,22 @@
           <a href="https://wa.me/6287868968088?text=${encodeURIComponent(`Halo Nakubima (FrseXite), saya tertarik dengan project ${work.title}.`)}" target="_blank" rel="noopener noreferrer" class="btn-ghost">Discuss on WhatsApp</a>
         </div>
       `;
+
+      const viewport = document.getElementById('modal-web-viewport');
+      modalBody.querySelectorAll('.preview-mode-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          modalBody.querySelectorAll('.preview-mode-btn').forEach((b) => b.classList.remove('is-active'));
+          btn.classList.add('is-active');
+          const mode = btn.getAttribute('data-mode');
+          if (!viewport) return;
+          if (mode === 'live' && work.url) {
+            viewport.innerHTML = `<iframe src="${work.url}" title="Live preview ${work.title}" loading="lazy" referrerpolicy="no-referrer"></iframe>`;
+          } else if (work.screenshot) {
+            viewport.innerHTML = `<img src="${work.screenshot}" alt="Screenshot ${work.title}" />`;
+          }
+        });
+      });
+
       const inquireBtn = document.getElementById('modal-inquire-btn');
       if (inquireBtn) {
         inquireBtn.addEventListener('click', () => modal.close());
